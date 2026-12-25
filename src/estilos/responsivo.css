@@ -593,23 +593,6 @@
     width: 52px;
     padding: 0;
   }
-
-  .gaveta {
-    width: 100%;
-    animation-name: gaveta-subir;
-  }
-  .gaveta__cabecalho {
-    padding: 8px 20px 0;
-  }
-  .gaveta__corpo {
-    padding: 22px 20px 28px;
-  }
-  .gaveta__rodape {
-    padding-inline: 20px;
-  }
-  .gaveta__rodape .botao {
-    min-width: 136px;
-  }
 }
 /* celular estreito: o endereço um pouco menor, para caber numa linha */
 @media (max-width: 400px) {

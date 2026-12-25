@@ -3,14 +3,6 @@ import { expedienteDoDia, horarios, minutosParaHora } from '../../negocio/salao.
 const DIAS_ABREVIADOS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
 export const rotuloHora = (hora) => hora.replace(/^0/, '').replace(':00', 'h').replace(/^(\d+):(\d+)$/, '$1h$2')
 
-export function rotuloDuracao(minutos) {
-  if (!minutos) return ''
-  const horas = Math.floor(minutos / 60)
-  const resto = minutos % 60
-  if (!horas) return `${resto} min`
-  return resto ? `${horas}h${String(resto).padStart(2, '0')}` : `${horas}h`
-}
-
 /** Agrupa dias seguidos com o mesmo horário: ["Seg a qui · 9h–19h", "Sex · 9h–20h", ...] */
 export function resumoDosHorarios() {
   const ordem = [1, 2, 3, 4, 5, 6, 0]

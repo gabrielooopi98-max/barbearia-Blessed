@@ -73,25 +73,16 @@
 .rodape__coluna > span {
   color: var(--sobre-escuro);
 }
-.rodape__coluna a,
-.rodape__meus-horarios {
+.rodape__coluna a {
   color: var(--sobre-escuro);
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 4px;
   transition: color 0.18s, text-decoration-color 0.18s;
 }
-.rodape__coluna a:hover,
-.rodape__meus-horarios:hover {
+.rodape__coluna a:hover {
   color: #fff;
   text-decoration-color: var(--vermelho);
-}
-.rodape__meus-horarios {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  cursor: pointer;
 }
 .rodape__mais {
   display: inline-flex;

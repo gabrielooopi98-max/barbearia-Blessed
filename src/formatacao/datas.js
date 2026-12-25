@@ -8,8 +8,8 @@ const formatoMesCurto = formatoData({ month: 'short' })
 
 const primeiraMaiuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1)
 
-export const diaDaSemanaCurto = (dataTexto) => primeiraMaiuscula(formatoDiaCurto.format(comoData(dataTexto)).replace('.', ''))
-export const diaDaSemanaPorExtenso = (dataTexto) => primeiraMaiuscula(formatoDiaLongo.format(comoData(dataTexto)))
+const diaDaSemanaCurto = (dataTexto) => primeiraMaiuscula(formatoDiaCurto.format(comoData(dataTexto)).replace('.', ''))
+const diaDaSemanaPorExtenso = (dataTexto) => primeiraMaiuscula(formatoDiaLongo.format(comoData(dataTexto)))
 export const numeroDoDia = (dataTexto) => Number(dataTexto.slice(8, 10))
 export const mesAbreviado = (dataTexto) => formatoMesCurto.format(comoData(dataTexto)).replace('.', '')
 export const dataPorExtenso = (dataTexto) => `${diaDaSemanaPorExtenso(dataTexto)}, ${formatoDiaMes.format(comoData(dataTexto))}`

@@ -1,33 +1,37 @@
 /* ==========================================================
-   Página de agendamento
-   Topo da casa, etapas com o que já foi escolhido, conteúdo da
-   etapa e, ao lado, a comanda que vai se preenchendo.
+   Agendamento pelo WhatsApp
+   Tela cheia escura, na linguagem do banner: o preto, o branco e o vermelho da casa, títulos em
+   itálico pesado com a palavra principal numa placa vermelha inclinada, cor lisa, sem brilho.
+   À esquerda a etapa; à direita (no computador) a mensagem que vai para o WhatsApp, montada ao vivo.
    ========================================================== */
 
 .agendamento {
+  --agendamento-largura: 1180px;
+  --texto-apagado: #8c8c8c; /* rótulos pequenos: 5,9:1 sobre o preto */
+  --vermelho-claro: #ff5a5f; /* texto vermelho pequeno sobre o preto (o vermelho da casa fica abaixo de 4,5:1) */
+  --inclinacao: -9deg; /* a mesma das placas do banner */
   position: fixed;
   inset: 0;
   z-index: 71;
   display: flex;
   flex-direction: column;
-  background: var(--papel);
-  color: var(--tinta);
+  background: var(--preto);
+  color: var(--sobre-escuro);
   animation: aparecer 0.2s var(--suavizacao);
 }
 .agendamento__topo-interno,
-.agendamento__etapas-interno,
-.agendamento__rodape-interno {
-  max-width: 1160px;
-  margin: 0 auto;
+.agendamento-etapas,
+.agendamento__colunas,
+.agendamento__barra {
+  max-width: var(--agendamento-largura);
+  margin-inline: auto;
   padding-inline: var(--margem-lateral);
 }
 
-/* topo */
+/* ---------- topo ---------- */
 .agendamento__topo {
   flex: none;
-  background: var(--carvao);
-  color: var(--branco-gelo);
-  border-bottom: 3px solid var(--vermelho);
+  border-bottom: 2px solid var(--vermelho);
 }
 .agendamento__topo-interno {
   height: 64px;
@@ -41,14 +45,18 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  font-family: var(--letreiro);
-  font-size: 17px;
+  font-family: var(--placa);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 18px;
   text-transform: uppercase;
+  color: #fff;
   white-space: nowrap;
 }
-.agendamento__marca img {
-  border-radius: 50%;
+.agendamento__selo {
   flex: none;
+  width: 40px;
+  height: 40px;
 }
 .agendamento__fechar {
   display: inline-flex;
@@ -71,551 +79,481 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* etapas */
+/* ---------- etapas: número numa plaquinha inclinada, o que já foi escolhido embaixo do nome ---------- */
 .agendamento__etapas {
   flex: none;
-  background: var(--papel-claro);
-  border-bottom: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha-escura);
 }
-.etapas {
+.agendamento-etapas {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin-block: 0;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.etapas__item {
+.agendamento-etapa {
   position: relative;
   min-width: 0;
 }
-.etapas__item + .etapas__item::before {
+.agendamento-etapa + .agendamento-etapa::before {
   content: '';
   position: absolute;
   left: 0;
   top: 50%;
   width: 1px;
-  height: 30px;
+  height: 28px;
   transform: translateY(-50%);
-  background: var(--linha);
+  background: var(--linha-escura);
 }
-.etapas__botao {
+.agendamento-etapa button {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 18px 11px;
+  gap: 14px;
+  padding: 14px 18px 11px;
   text-align: left;
   border-bottom: 3px solid transparent;
 }
-.etapas__item:first-child .etapas__botao {
+.agendamento-etapa:first-child button {
   padding-left: 0;
 }
-.etapas__botao:disabled {
+.agendamento-etapa button:disabled {
   cursor: default;
 }
-.estado-atual .etapas__botao {
+.agendamento-etapa--atual button {
   border-bottom-color: var(--vermelho);
 }
-.etapas__numero {
+.agendamento-etapa__numero {
+  position: relative;
+  z-index: 0;
   flex: none;
-  width: 30px;
-  height: 30px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  border: 2px solid var(--linha-forte);
-  font-family: var(--letreiro);
+  width: 36px;
+  height: 28px;
+  font-family: var(--placa);
+  font-style: italic;
+  font-weight: 900;
   font-size: 14px;
-  color: var(--apagado);
+  color: var(--texto-apagado);
 }
-.estado-atual .etapas__numero {
+.agendamento-etapa__numero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1.5px solid var(--linha-escura-2);
+  border-radius: 2px;
+  transform: skewX(var(--inclinacao));
+}
+.agendamento-etapa--atual .agendamento-etapa__numero {
+  color: #fff;
+}
+.agendamento-etapa--atual .agendamento-etapa__numero::before {
   background: var(--vermelho);
   border-color: var(--vermelho);
-  color: #fff;
 }
-.estado-concluida .etapas__numero {
-  background: var(--tinta);
-  border-color: var(--tinta);
-  color: #fff;
+.agendamento-etapa--concluida .agendamento-etapa__numero {
+  color: var(--preto);
 }
-.etapas__texto {
-  min-width: 0;
+.agendamento-etapa--concluida .agendamento-etapa__numero::before {
+  background: var(--branco-gelo);
+  border-color: var(--branco-gelo);
+}
+.agendamento-etapa__texto {
   display: grid;
-  line-height: 1.25;
+  min-width: 0;
 }
-.etapas__curto {
+.agendamento-etapa__rotulo {
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-apagado);
+}
+.agendamento-etapa--atual .agendamento-etapa__rotulo {
+  color: var(--vermelho-claro);
+}
+.agendamento-etapa__rotulo-curto {
   display: none;
 }
-.etapas__rotulo {
-  font-family: var(--condensada);
-  font-stretch: 82%;
-  font-weight: 700;
-  font-size: 12.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--apagado);
-}
-.estado-atual .etapas__rotulo {
-  color: var(--vermelho-2);
-}
-.etapas__valor {
-  font-size: 14.5px;
-  font-weight: 600;
-  white-space: nowrap;
+.agendamento-etapa__valor {
   overflow: hidden;
+  font-size: 14.5px;
+  color: #fff;
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
-.estado-pendente .etapas__valor {
-  color: var(--apagado);
-  font-weight: 500;
-}
-.etapas__botao:not(:disabled):hover .etapas__valor {
-  text-decoration: underline;
-  text-decoration-color: var(--vermelho);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+.agendamento-etapa--pendente .agendamento-etapa__valor {
+  color: var(--texto-apagado);
 }
 
-/* área rolável e colunas */
+/* ---------- área que rola: a etapa e, ao lado, a mensagem ---------- */
 .agendamento__rolagem {
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 .agendamento__colunas {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: clamp(28px, 4vw, 44px) var(--margem-lateral) 56px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: clamp(32px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr) 380px;
   align-items: start;
-}
-.agendamento__colunas--unica {
-  grid-template-columns: minmax(0, 560px);
-  justify-content: center;
-}
-.agendamento__principal > * {
-  animation: etapa-entrar 0.32s var(--suavizacao);
+  gap: clamp(40px, 5vw, 80px);
+  padding-block: clamp(32px, 4vw, 52px) 56px;
 }
 .agendamento__lateral {
   position: sticky;
-  top: 28px;
+  top: 32px;
+}
+.agendamento__endereco {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sobre-escuro-2);
+}
+.agendamento__endereco svg {
+  flex: none;
+  color: #fff;
+}
+.agendamento__endereco a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--vermelho);
+  text-underline-offset: 4px;
 }
 
-/* cabeçalho da etapa */
-.agendamento-cabecalho {
-  margin-bottom: 26px;
-}
+/* ---------- cabeçalho da etapa ---------- */
 .agendamento-cabecalho__passo {
-  margin: 0 0 8px;
+  margin: 0;
   font-family: var(--condensada);
-  font-stretch: 80%;
-  font-weight: 700;
+  font-stretch: 88%;
+  font-weight: 800;
   font-size: 13px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--vermelho-2);
+  color: var(--vermelho-claro);
 }
 .agendamento-cabecalho__titulo {
-  margin: 0;
-  font-family: var(--letreiro);
-  font-weight: 400;
+  margin: 12px 0 0;
+  font-family: var(--placa);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(2.1rem, 3.3vw, 2.85rem);
+  line-height: 1.05;
   text-transform: uppercase;
-  font-size: clamp(28px, 3.6vw, 40px);
-  line-height: 1;
-  letter-spacing: -0.01em;
+  color: #fff;
 }
 .agendamento-cabecalho__titulo:focus {
   outline: none;
 }
-.agendamento-cabecalho__ajuda {
-  margin: 10px 0 0;
-  max-width: 36em;
-  font-size: 16px;
-  color: var(--tinta-suave);
-}
-.agendamento-subtitulo {
-  margin: 30px 0 12px;
-  font-family: var(--condensada);
-  font-stretch: 82%;
-  font-weight: 700;
-  font-size: 13.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--tinta-suave);
-}
-.agendamento-subtitulo span {
-  color: var(--tinta);
-}
-
-/* serviços */
-.areas {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 18px;
-}
-.area {
+/* a palavra principal na placa vermelha inclinada, como o SALÃO do banner */
+.agendamento-cabecalho__placa {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  min-height: 58px;
-  padding: 8px 10px;
-  border: 1.5px solid var(--linha-forte);
-  border-radius: 8px;
-  background: var(--papel-claro);
-  font-family: var(--condensada);
-  font-stretch: 85%;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition:
-    border-color 0.18s,
-    background 0.18s,
-    color 0.18s;
-}
-.area > .ilustracao {
-  flex: none;
-  width: 30px;
-  height: 30px;
-}
-.area:hover {
-  border-color: var(--tinta);
-}
-.area[aria-selected='true'] {
-  background: var(--tinta);
-  border-color: var(--tinta);
-  color: var(--branco-gelo);
-}
-.area__nome {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  z-index: 0;
+  display: inline-block;
+  margin-left: 0.06em;
+  padding: 0.02em 0.3em 0.05em;
   white-space: nowrap;
 }
-.area__contagem {
+.agendamento-cabecalho__placa::before {
+  content: '';
   position: absolute;
-  top: -9px;
-  right: -9px;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
+  z-index: -1;
+  inset: 0;
+  border-radius: 3px;
   background: var(--vermelho);
-  color: #fff;
-  font-size: 12px;
-  font-stretch: 100%;
-  box-shadow: 0 0 0 2px var(--papel);
+  transform: skewX(var(--inclinacao));
+}
+.agendamento-cabecalho__ajuda {
+  max-width: 44em;
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--sobre-escuro-2);
 }
 
-.lista-opcoes {
+/* ---------- 1. serviço: áreas em abas, serviços em linhas ---------- */
+.agendamento-areas {
+  display: flex;
+  gap: 30px;
+  margin-top: 34px;
+  border-bottom: 1px solid var(--linha-escura);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.agendamento-areas::-webkit-scrollbar {
+  display: none;
+}
+.agendamento-area {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0 14px;
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sobre-escuro-2);
+  white-space: nowrap;
+  transition: color 0.18s;
+}
+.agendamento-area:hover,
+.agendamento-area[aria-selected='true'] {
+  color: #fff;
+}
+.agendamento-area[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--vermelho);
+}
+.agendamento-area__contagem {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--vermelho);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.agendamento-servicos {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
 }
-.lista-opcoes--uma-coluna {
-  grid-template-columns: minmax(0, 1fr);
-}
-.opcao {
-  width: 100%;
-  height: 100%;
+.agendamento-servico {
+  width: calc(100% + 32px);
   display: grid;
-  grid-template-columns: 58px minmax(0, 1fr) 28px;
-  gap: 14px;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
   align-items: center;
-  padding: 16px;
+  gap: 18px;
+  margin-inline: -16px;
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--linha-escura);
   text-align: left;
   text-decoration: none;
   color: inherit;
-  background: var(--papel-claro);
-  border: 1.5px solid var(--linha-forte);
-  border-radius: 10px;
-  transition:
-    border-color 0.18s,
-    background 0.18s,
-    box-shadow 0.18s;
+  transition: background 0.18s;
 }
-.opcao:hover:not(:disabled) {
-  border-color: var(--tinta);
+.agendamento-servico:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.04);
 }
-.opcao[aria-checked='true'] {
-  border-color: var(--vermelho);
-  background: #fff6f4;
-  box-shadow: inset 0 0 0 1px var(--vermelho);
+.agendamento-servico[aria-checked='true'] {
+  background: rgba(255, 255, 255, 0.06);
 }
-.opcao:disabled {
-  opacity: 0.5;
+.agendamento-servico:disabled {
+  opacity: 0.45;
 }
-.opcao__texto {
-  min-width: 0;
-  display: grid;
-  gap: 3px;
-}
-.opcao__nome {
-  font-family: var(--letreiro);
-  font-size: 18px;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-.opcao__descricao {
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--tinta-suave);
-}
-.opcao__preco {
-  font-weight: 700;
-  font-size: 15px;
-}
-.opcao__visto {
-  justify-self: end;
-  align-self: start;
-  width: 28px;
-  height: 28px;
+/* a marca: uma plaquinha inclinada que acende em vermelho */
+.agendamento-servico__marca {
+  position: relative;
+  z-index: 0;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  border: 2px solid var(--linha-forte);
+  width: 24px;
+  height: 24px;
   color: transparent;
+}
+.agendamento-servico__marca::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  border-radius: 2px;
+  transform: skewX(var(--inclinacao));
   transition:
     background 0.18s,
-    border-color 0.18s,
-    color 0.18s;
+    border-color 0.18s;
 }
-.opcao[aria-checked='true'] .opcao__visto {
-  background: var(--vermelho);
-  border-color: var(--vermelho);
+.agendamento-servico[aria-checked='true'] .agendamento-servico__marca {
   color: #fff;
 }
-.opcao--consulta {
-  grid-template-columns: 58px minmax(0, 1fr);
-}
-.opcao__whatsapp {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  font-family: var(--condensada);
-  font-stretch: 85%;
-  font-weight: 700;
-  font-size: 13.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #1d7a45;
-}
-.opcao--profissional {
-  grid-template-columns: 48px minmax(0, 1fr) 28px;
-}
-.opcao--profissional .avatar {
-  width: 48px;
-  height: 48px;
-}
-
-/* atalho: primeiro horário livre */
-.primeiro-horario {
-  width: 100%;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 4px;
-  padding: 12px 16px 12px 12px;
-  text-align: left;
-  background: var(--carvao);
-  color: var(--branco-gelo);
-  border: 2px solid var(--carvao);
-  border-radius: 10px;
-  transition: border-color 0.18s;
-}
-.primeiro-horario:hover,
-.primeiro-horario[aria-pressed='true'] {
+.agendamento-servico[aria-checked='true'] .agendamento-servico__marca::before {
+  background: var(--vermelho);
   border-color: var(--vermelho);
 }
-.primeiro-horario__texto {
+.agendamento-servico__marca--whatsapp {
+  color: #fff;
+}
+.agendamento-servico__texto {
   min-width: 0;
-  display: grid;
-  gap: 2px;
 }
-.primeiro-horario__rotulo {
-  font-family: var(--condensada);
-  font-stretch: 82%;
-  font-weight: 700;
-  font-size: 12.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ff8a8e;
-}
-.primeiro-horario__quando {
-  font-family: var(--letreiro);
-  font-weight: 400;
-  font-size: 21px;
+.agendamento-servico__nome {
+  display: block;
+  font-family: var(--placa);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.3rem;
   line-height: 1.1;
   text-transform: uppercase;
-}
-.primeiro-horario__acao {
-  display: inline-grid;
-  padding: 9px 14px;
-  border-radius: var(--raio);
-  background: var(--vermelho);
   color: #fff;
-  font-family: var(--condensada);
-  font-stretch: 88%;
+}
+.agendamento-servico__descricao {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--sobre-escuro-2);
+}
+.agendamento-servico__preco {
   font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 15px;
+  color: #fff;
   white-space: nowrap;
 }
-/* "Escolher" e "Escolhido" na mesma célula: a largura não muda ao marcar */
-.primeiro-horario__acao > span {
-  grid-area: 1 / 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-.primeiro-horario__acao > .estado-desligado {
-  visibility: hidden;
-}
-.primeiro-horario[aria-pressed='true'] .primeiro-horario__acao {
-  background: var(--branco-gelo);
-  color: var(--tinta);
+.agendamento-servico__acao {
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid var(--vermelho);
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
 }
 
-/* calendário */
-.calendario {
-  padding: 14px;
-  background: var(--papel-claro);
-  border: 1.5px solid var(--linha-forte);
-  border-radius: 10px;
+/* ---------- 2. dia e horário ---------- */
+.agendamento-subtitulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 40px 0 14px;
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
 }
-.calendario__semana,
-.calendario__grade {
+.agendamento-subtitulo:first-child {
+  margin-top: 32px;
+}
+/* quando a tela desce sozinha até os horários, o título não cola no topo */
+.agendamento-subtitulo {
+  scroll-margin-top: 20px;
+}
+.agendamento-subtitulo__dia {
+  font-family: var(--sem-serifa);
+  font-stretch: 100%;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--sobre-escuro-2);
+}
+
+.agendamento-calendario__semana,
+.agendamento-calendario__grade {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
 }
-.calendario__semana {
-  margin-bottom: 6px;
-}
-.calendario__semana span {
-  text-align: center;
+.agendamento-calendario__semana {
+  margin-bottom: 8px;
   font-family: var(--condensada);
-  font-stretch: 82%;
-  font-weight: 700;
+  font-stretch: 88%;
+  font-weight: 800;
   font-size: 12px;
   letter-spacing: 0.12em;
-  color: var(--apagado);
+  text-align: center;
+  color: var(--texto-apagado);
 }
-.calendario__dia {
-  min-height: 72px;
+.agendamento-dia {
   display: grid;
-  grid-template-rows: 14px auto 16px;
+  grid-template-rows: 14px 1fr 14px;
   justify-items: center;
-  align-content: center;
-  gap: 3px;
-  padding: 6px 2px;
-  border: 1.5px solid var(--linha);
-  border-radius: 8px;
-  background: #fff;
+  align-items: center;
+  height: clamp(48px, 3.6vw, 54px);
+  padding: 5px 0;
+  background: var(--carvao);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #fff;
   transition:
-    border-color 0.15s,
-    background 0.15s;
+    border-color 0.18s,
+    background 0.18s;
 }
-.calendario__dia:hover:not(:disabled) {
-  border-color: var(--tinta);
+.agendamento-dia:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.4);
 }
-.calendario__dia[aria-pressed='true'] {
-  background: var(--tinta);
-  border-color: var(--tinta);
-  color: var(--branco-gelo);
+.agendamento-dia[aria-pressed='true'] {
+  background: var(--vermelho);
+  border-color: var(--vermelho);
 }
-.calendario__dia:disabled {
+.agendamento-dia:disabled {
   background: transparent;
-  border-color: transparent;
-  color: var(--apagado);
+  border-color: rgba(255, 255, 255, 0.06);
 }
-.calendario__dia:disabled .calendario__numero {
-  opacity: 0.55;
-  text-decoration: line-through;
-  text-decoration-thickness: 1.5px;
-}
-.calendario__topo {
+.agendamento-dia__topo,
+.agendamento-dia__aviso {
   font-family: var(--condensada);
-  font-stretch: 82%;
+  font-stretch: 88%;
   font-weight: 700;
   font-size: 10.5px;
-  line-height: 14px;
-  letter-spacing: 0.1em;
+  line-height: 1;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--vermelho-2);
+  color: var(--texto-apagado);
 }
-.calendario__dia[aria-pressed='true'] .calendario__topo {
-  color: #ff8a8e;
+.agendamento-dia__topo {
+  color: var(--vermelho-claro);
 }
-.calendario__numero {
-  font-family: var(--letreiro);
+.agendamento-dia[aria-pressed='true'] .agendamento-dia__topo {
+  color: #fff;
+}
+.agendamento-dia__numero {
+  font-family: var(--placa);
+  font-style: italic;
+  font-weight: 800;
   font-size: 20px;
   line-height: 1;
 }
-.calendario__livres {
-  font-size: 11.5px;
-  line-height: 16px;
-  white-space: nowrap;
-  color: var(--tinta-suave);
-}
-.calendario__livres b {
-  font-weight: 700;
-  color: #1d7a45;
-}
-.calendario__dia[aria-pressed='true'] .calendario__livres,
-.calendario__dia[aria-pressed='true'] .calendario__livres b {
-  color: rgba(255, 255, 255, 0.85);
-}
-.calendario__aviso {
-  font-size: 10.5px;
-  color: var(--apagado);
-}
-.calendario__vazio {
-  min-height: 72px;
-}
-.calendario__dia.esqueleto,
-.agendamento-horario.esqueleto {
-  border: 0;
-  background: linear-gradient(90deg, var(--papel-2) 0%, var(--papel-claro) 50%, var(--papel-2) 100%);
-  background-size: 200% 100%;
-}
-.calendario__legenda {
-  display: none;
-  margin: 10px 2px 0;
-  font-size: 12.5px;
-  color: var(--apagado);
+.agendamento-dia:disabled .agendamento-dia__numero {
+  color: #5c5c5c;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
 }
 
-/* horários */
 .agendamento-periodo + .agendamento-periodo {
-  margin-top: 18px;
+  margin-top: 20px;
 }
-.agendamento-periodo__cabecalho {
+.agendamento-periodo__rotulo {
   display: flex;
-  justify-content: space-between;
-  margin: 0 0 8px;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
   font-family: var(--condensada);
-  font-stretch: 82%;
-  font-weight: 700;
-  font-size: 12.5px;
-  letter-spacing: 0.14em;
+  font-stretch: 88%;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--apagado);
+  color: var(--texto-apagado);
+}
+.agendamento-periodo__rotulo::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--linha-escura);
 }
 .agendamento-horarios {
   display: grid;
@@ -623,739 +561,486 @@
   gap: 8px;
 }
 .agendamento-horario {
-  min-height: 50px;
-  border: 1.5px solid var(--linha-forte);
-  border-radius: 8px;
-  background: #fff;
-  font-family: var(--letreiro);
+  height: 46px;
+  background: var(--carvao);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  font-weight: 700;
   font-size: 16px;
   font-variant-numeric: tabular-nums;
+  color: #fff;
   transition:
-    border-color 0.15s,
-    background 0.15s,
-    color 0.15s;
+    border-color 0.18s,
+    background 0.18s;
 }
 .agendamento-horario:hover {
-  border-color: var(--tinta);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 .agendamento-horario[aria-pressed='true'] {
   background: var(--vermelho);
   border-color: var(--vermelho);
+}
+.agendamento-nota {
+  display: flex;
+  gap: 12px;
+  margin: 26px 0 0;
+  padding: 14px 16px;
+  border-left: 2px solid var(--vermelho);
+  background: var(--carvao);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #cfcfcf;
+}
+.agendamento-nota svg {
+  flex: none;
+  margin-top: 1px;
   color: #fff;
 }
+.agendamento-vazio {
+  padding: 22px 24px 24px;
+  background: var(--carvao);
+}
+.agendamento-vazio p {
+  margin: 0 0 16px;
+  color: #cfcfcf;
+}
 
-/* seus dados */
+/* ---------- 3. enviar ---------- */
 .agendamento-formulario {
-  gap: 20px;
-}
-.campo__dica {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--apagado);
-}
-.agendamento-dicas {
-  list-style: none;
-  margin: 2px 0 0;
-  padding: 10px 12px;
   display: grid;
-  gap: 4px;
-  border-left: 3px solid var(--vermelho);
-  background: var(--papel-claro);
-  font-size: 13.5px;
-  color: var(--tinta-suave);
+  gap: 24px;
+  max-width: 560px;
+  margin-top: 32px;
 }
-.agendamento-dicas strong {
-  color: var(--tinta);
-}
-.agendamento-revisao {
-  display: none;
-}
-.agendamento-depois {
-  padding: 16px 18px;
-  border: 1.5px dashed var(--linha-forte);
-  border-radius: 10px;
-}
-.agendamento-depois__titulo {
-  margin: 0 0 10px;
+.agendamento-campo label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
   font-family: var(--condensada);
-  font-stretch: 82%;
-  font-weight: 700;
+  font-stretch: 88%;
+  font-weight: 800;
   font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--tinta-suave);
+  color: #fff;
 }
-.agendamento-depois ul {
+.agendamento-campo label small {
+  font-family: var(--sem-serifa);
+  font-stretch: 100%;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--texto-apagado);
+}
+.agendamento-entrada {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  background: var(--carvao);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  font-size: 16px; /* 16px: o iPhone não dá zoom ao tocar */
+  color: #fff;
+  transition: border-color 0.18s;
+}
+.agendamento-entrada::placeholder {
+  color: #8a8a8a;
+}
+.agendamento-entrada:focus {
+  outline: none;
+  border-color: #fff;
+}
+.agendamento-entrada[aria-invalid='true'] {
+  border-color: var(--vermelho);
+}
+textarea.agendamento-entrada {
+  min-height: 100px;
+  resize: vertical;
+}
+.agendamento-campo__erro {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--vermelho-claro);
+}
+.agendamento-dicas {
   list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sobre-escuro-2);
+}
+.agendamento-dicas strong {
+  color: #fff;
+}
+.agendamento-lembrar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #d4d4d4;
+  cursor: pointer;
+}
+.agendamento-lembrar input {
+  flex: none;
+  width: 18px;
+  height: 18px;
   margin: 0;
+  accent-color: var(--vermelho);
+}
+.agendamento-passos {
+  list-style: none;
+  margin: 4px 0 0;
   padding: 0;
   display: grid;
-  gap: 8px;
-  font-size: 14.5px;
-  color: var(--tinta-suave);
-}
-.agendamento-depois li {
-  display: flex;
-  align-items: flex-start;
   gap: 10px;
+  counter-reset: passo;
+  font-size: 15px;
+  color: #cfcfcf;
 }
-.agendamento-depois svg {
+.agendamento-passos li {
+  display: flex;
+  gap: 12px;
+  counter-increment: passo;
+}
+.agendamento-passos li::before {
+  content: counter(passo, decimal-leading-zero);
   flex: none;
-  margin-top: 1px;
-  color: var(--vermelho);
+  min-width: 24px;
+  font-family: var(--placa);
+  font-style: italic;
+  font-weight: 900;
+  color: var(--vermelho-claro);
 }
 
-/* rodapé: voltar, o que falta e continuar */
+/* ---------- a mensagem: um balão claro, a única superfície clara da tela ---------- */
+.previa-mensagem {
+  margin: 0;
+}
+.previa-mensagem__cabecalho {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.previa-mensagem__titulo {
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.previa-mensagem__destino {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  color: var(--sobre-escuro-2);
+}
+.previa-mensagem__destino svg {
+  flex: none;
+}
+.previa-mensagem__balao {
+  position: relative;
+  padding: 18px 20px;
+  border-radius: 8px 8px 2px 8px;
+  background: var(--branco-gelo);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+/* a pontinha do balão, embaixo à direita, como mensagem enviada */
+.previa-mensagem__balao::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  bottom: 0;
+  border-left: 9px solid var(--branco-gelo);
+  border-top: 9px solid transparent;
+}
+.previa-mensagem__balao p {
+  margin: 0;
+}
+.previa-mensagem__linhas {
+  margin: 12px 0;
+}
+.previa-mensagem__linha {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 6px;
+}
+.previa-mensagem__linha dt {
+  font-weight: 800;
+}
+.previa-mensagem__linha dd {
+  margin: 0;
+}
+.previa-mensagem__falta {
+  font-style: italic;
+  color: var(--apagado);
+}
+
+/* ---------- pedido pronto ---------- */
+.agendamento--enviado .agendamento__colunas {
+  grid-template-columns: minmax(0, 640px);
+  justify-content: center;
+}
+.agendamento-enviado__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0 40px;
+}
+.agendamento .botao--contorno {
+  --texto: var(--branco-gelo);
+  --borda: rgba(255, 255, 255, 0.5);
+}
+.agendamento .botao--contorno:hover:not(:disabled) {
+  --fundo: var(--branco-gelo);
+  --texto: var(--preto);
+  --borda: var(--branco-gelo);
+}
+.agendamento-enviado__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 34px;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--vermelho);
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* ---------- rodapé: voltar, o que já foi escolhido e continuar ---------- */
 .agendamento__rodape {
   flex: none;
-  background: var(--papel-claro);
-  border-top: 1px solid var(--linha);
+  border-top: 1px solid var(--linha-escura);
   padding-bottom: env(safe-area-inset-bottom);
-}
-.agendamento__rodape-interno {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: clamp(32px, 4vw, 56px);
 }
 .agendamento__barra {
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-height: 76px;
-}
-.agendamento__voltar {
-  flex: none;
+  gap: 16px;
+  min-height: 78px;
+  padding-block: 12px;
 }
 .agendamento__dica {
   flex: 1;
   min-width: 0;
-  margin: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
-  font-size: 14.5px;
-  color: var(--apagado);
-}
-.agendamento__dica.estado-ok {
-  color: var(--tinta);
-  font-weight: 600;
-}
-.agendamento__dica svg {
-  flex: none;
-  color: #1d7a45;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--sobre-escuro-2);
 }
 .agendamento__dica span {
   overflow: hidden;
+  white-space: nowrap;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
-.agendamento__avancar {
-  flex: none;
-  min-width: 190px;
-}
-
-/* comanda */
-.comanda {
-  position: relative;
-  padding: 26px 24px 22px;
-  background: #ffffff;
-  border-radius: 4px;
-  box-shadow:
-    0 1px 0 var(--linha),
-    0 22px 36px -26px rgba(0, 0, 0, 0.45);
-}
-.comanda::before,
-.comanda::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 12px;
-  background: radial-gradient(circle at 8px 6px, var(--papel) 0 5px, transparent 5.5px) 0 0 / 16px 12px repeat-x;
-}
-.comanda::before {
-  top: -6px;
-}
-.comanda::after {
-  bottom: -6px;
-}
-.comanda__cabecalho {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 16px;
-  border-bottom: 2px solid var(--tinta);
-}
-.comanda__cabecalho img {
-  flex: none;
-  border-radius: 50%;
-}
-.comanda__chapeu {
-  display: block;
-  font-family: var(--condensada);
-  font-stretch: 82%;
-  font-weight: 700;
-  font-size: 11.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--apagado);
-}
-.comanda__titulo {
-  display: block;
-  font-family: var(--letreiro);
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-.comanda__servicos {
-  list-style: none;
-  margin: 14px 0 4px;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-.comanda__servicos li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--letreiro);
-  font-size: 16px;
-  text-transform: uppercase;
-}
-.comanda__vazio {
-  margin: 14px 0 6px;
-  font-size: 14px;
-  font-style: italic;
-  color: var(--apagado);
-}
-.comanda__linhas {
-  margin: 12px 0 0;
-  display: grid;
-  gap: 10px;
-}
-.comanda__linha {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 14.5px;
-}
-.comanda__linha::before {
-  content: '';
-  order: 1;
-  flex: 1;
-  min-width: 12px;
-  border-bottom: 2px dotted var(--linha-forte);
-  transform: translateY(-4px);
-}
-.comanda__linha dt {
-  flex: none;
-  font-family: var(--condensada);
-  font-stretch: 82%;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--apagado);
-}
-.comanda__linha dd {
-  order: 2;
-  margin: 0;
-  max-width: 62%;
-  font-weight: 600;
-  text-align: right;
-}
-.comanda__linha.estado-vazio dd {
-  font-weight: 500;
-  font-style: italic;
-  color: var(--apagado);
-}
-.comanda__picote {
-  position: relative;
-  margin: 18px -24px;
-  border-top: 2px dashed var(--linha-forte);
-}
-.comanda__picote::before,
-.comanda__picote::after {
-  content: '';
-  position: absolute;
-  top: -10px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--papel);
-}
-.comanda__picote::before {
-  left: -9px;
-}
-.comanda__picote::after {
-  right: -9px;
-}
-.comanda__informacoes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-  font-size: 14px;
-  color: var(--tinta-suave);
-}
-.comanda__informacoes li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-.comanda__informacoes svg {
-  flex: none;
-  margin-top: 1px;
-  color: var(--vermelho);
-}
-.comanda__informacoes a {
-  display: block;
-  font-weight: 700;
-  color: var(--tinta);
-  text-decoration-color: var(--vermelho);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-.comanda__quando {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 12px;
-  margin: 18px 0 8px;
-}
-.comanda__data {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-family: var(--letreiro);
-  font-size: 19px;
-  line-height: 1.15;
-  text-transform: uppercase;
-}
-.comanda__hora {
-  margin: 4px 0 0;
-  font-family: var(--letreiro);
-  font-size: 48px;
-  line-height: 1;
-  color: var(--vermelho);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.comanda__hora small {
-  font-size: 19px;
-  color: var(--tinta);
-  text-transform: uppercase;
-}
-.comanda__codigo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.comanda__codigo span {
-  font-family: var(--condensada);
-  font-stretch: 82%;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--apagado);
-}
-.comanda__codigo strong {
-  font-family: var(--letreiro);
-  font-weight: 400;
-  font-size: 28px;
-  letter-spacing: 0.12em;
-  color: var(--vermelho);
-}
-.carimbo {
-  justify-self: end;
-  padding: 5px 10px;
-  border: 3px solid var(--vermelho);
-  border-radius: 6px;
-  box-shadow:
-    inset 0 0 0 2px #ffffff,
-    inset 0 0 0 3.5px var(--vermelho);
-  font-family: var(--letreiro);
-  font-size: 14px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--vermelho);
-  transform: rotate(-7deg);
-  opacity: 0.9;
-}
-
-/* confirmação */
-.agendamento-concluido {
-  display: grid;
-  gap: 28px;
-}
-.agendamento-concluido__cabecalho {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  text-align: center;
-}
-.agendamento-concluido__titulo {
-  margin: 4px 0 0;
-  font-family: var(--manuscrita);
-  font-weight: 400;
-  font-size: 46px;
-  line-height: 1.1;
-  color: var(--vermelho);
-}
-.agendamento-concluido__titulo:focus {
-  outline: none;
-}
-.agendamento-concluido__cabecalho p {
-  margin: 0;
-  max-width: 28em;
-  color: var(--tinta-suave);
-}
-.agendamento-concluido__whatsapp {
-  width: 72px;
-  height: 72px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #1f8f4e;
+.agendamento__dica.estado-ok {
   color: #fff;
 }
-.agendamento-concluido__acoes {
-  display: grid;
-  gap: 10px;
-}
-.agendamento-concluido__par {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.agendamento-concluido__links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* meus horários */
-.meus-horarios {
-  display: grid;
-  gap: 14px;
-}
-.meus-horarios__item {
-  display: grid;
-  gap: 6px;
-  padding: 18px 20px;
-  background: #ffffff;
-  border-left: 5px solid var(--vermelho);
-  border-radius: 4px;
-  box-shadow:
-    0 1px 0 var(--linha),
-    0 16px 28px -24px rgba(0, 0, 0, 0.5);
-}
-.meus-horarios__item.estado-cancelado {
-  opacity: 0.55;
-  border-left-color: var(--linha-forte);
-}
-.meus-horarios__topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
-.meus-horarios__quando {
-  margin: 0;
-  font-family: var(--letreiro);
-  font-size: 20px;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-.meus-horarios__quando em {
-  font-style: normal;
-  color: var(--vermelho);
-}
-.meus-horarios__detalhes {
-  margin: 0;
-  font-size: 15px;
-  color: var(--tinta-suave);
-}
-.meus-horarios__codigo {
-  margin: 0;
-  font-size: 14px;
-  color: var(--apagado);
-}
-.meus-horarios__codigo strong {
-  font-family: var(--letreiro);
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  color: var(--tinta);
-}
-.meus-horarios__acoes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-top: 6px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--linha-forte);
-}
-.meus-horarios__regra {
-  margin: 4px 0 0;
-  font-size: 13.5px;
-  color: var(--apagado);
-}
-.meus-horarios .etiqueta {
-  margin-left: 0;
+.agendamento__dica svg {
   flex: none;
+  color: var(--vermelho-claro);
+}
+.agendamento__avancar {
+  min-width: 230px;
 }
 
-@media (max-width: 1023px) {
-  .agendamento__colunas,
-  .agendamento__rodape-interno {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 720px;
+/* ---------- computador: a mensagem fica na coluna do lado, então some do formulário ---------- */
+@media (min-width: 1024px) {
+  .agendamento-formulario__previa {
+    display: none;
   }
-  .agendamento__colunas--unica {
-    max-width: 600px;
+}
+/* tela larga: calendário e horários lado a lado, para escolher os dois sem rolar */
+@media (min-width: 1180px) {
+  .agendamento-quando {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 36px;
+  }
+  .agendamento-quando .agendamento-subtitulo {
+    margin-top: 32px;
+  }
+  .agendamento-calendario__semana,
+  .agendamento-calendario__grade {
+    gap: 5px;
+  }
+  .agendamento-dia {
+    height: 48px;
+    grid-template-rows: 12px 1fr 4px;
+  }
+  /* "fechado" não cabe na casinha menor: o dia riscado já diz (e o leitor de tela ouve) */
+  .agendamento-dia__aviso {
+    display: none;
+  }
+  .agendamento-horarios {
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  }
+}
+
+/* ---------- tablet e celular: uma coluna; a mensagem aparece no passo 3, antes do botão ---------- */
+@media (max-width: 1023px) {
+  .agendamento__colunas {
+    grid-template-columns: minmax(0, 1fr);
   }
   .agendamento__lateral {
     display: none;
   }
-  .agendamento-revisao {
-    display: grid;
-    gap: 6px;
-    padding: 16px 18px;
-    background: #ffffff;
-    border-left: 5px solid var(--vermelho);
-    border-radius: 4px;
-    box-shadow: 0 1px 0 var(--linha);
+  .agendamento-formulario {
+    max-width: none;
   }
-  .agendamento-revisao__quando {
-    margin: 0;
-    font-family: var(--letreiro);
-    font-size: 22px;
-    line-height: 1.08;
-    text-transform: uppercase;
-  }
-  .agendamento-revisao__quando em {
-    font-style: normal;
-    color: var(--vermelho);
-  }
-  .agendamento-revisao__servico {
-    margin: 0;
-    font-size: 15px;
-    color: var(--tinta-suave);
-  }
-  .agendamento-revisao__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-  }
-  .agendamento-revisao__links .botao-texto {
-    padding: 6px 0;
+  .agendamento-formulario__previa {
+    margin-top: 6px;
   }
 }
 
 @media (max-width: 720px) {
-  .agendamento__topo-interno {
-    height: 56px;
-  }
-  .agendamento__marca {
-    font-size: 15px;
+  /* etapas compactas: só o número e o nome */
+  .agendamento-etapa button {
     gap: 10px;
+    padding: 12px 10px 10px;
   }
-  .agendamento__marca img {
-    width: 34px;
-    height: 34px;
+  .agendamento-etapa__numero {
+    width: 30px;
+    height: 24px;
+    font-size: 12.5px;
   }
-  .agendamento__fechar span {
+  .agendamento-etapa__rotulo {
+    overflow: hidden;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .agendamento-etapa__valor,
+  .agendamento-etapa__rotulo-inteiro {
     display: none;
   }
-  .agendamento__etapas-interno {
-    padding-inline: 12px;
-  }
-  .etapas__botao,
-  .etapas__item:first-child .etapas__botao {
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 4px 10px;
-  }
-  .etapas__longo,
-  .etapas__valor {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .etapas__curto {
+  .agendamento-etapa__rotulo-curto {
     display: inline;
   }
-  .estado-concluida .etapas__rotulo {
-    color: var(--tinta);
-  }
-  .etapas__numero {
-    width: 24px;
-    height: 24px;
-    font-size: 12px;
-    border-width: 1.5px;
-  }
-  .etapas__rotulo {
-    font-size: 12.5px;
-    letter-spacing: 0.08em;
-  }
-  .agendamento__colunas {
-    padding: 22px 20px 32px;
-  }
-  .agendamento-cabecalho {
-    margin-bottom: 20px;
-  }
   .agendamento-cabecalho__titulo {
-    font-size: 27px;
+    font-size: clamp(1.9rem, 9.2vw, 2.5rem);
   }
-  .agendamento-cabecalho__ajuda {
-    font-size: 15px;
+  .agendamento-areas {
+    gap: 24px;
+    margin-inline: calc(-1 * var(--margem-lateral));
+    padding-inline: var(--margem-lateral);
   }
-  .areas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-bottom: 16px;
+  .agendamento-servico {
+    width: calc(100% + 24px);
+    gap: 14px;
+    margin-inline: -12px;
+    padding: 18px 12px;
   }
-  .area {
-    min-height: 52px;
+  /* "Combinar no WhatsApp" desce para baixo da descrição */
+  .agendamento-servico--consulta {
+    grid-template-columns: 26px minmax(0, 1fr);
   }
-  .lista-opcoes {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+  .agendamento-servico--consulta .agendamento-servico__acao {
+    grid-column: 2;
+    justify-self: start;
   }
-  .opcao {
-    grid-template-columns: 50px minmax(0, 1fr) 26px;
-    gap: 12px;
-    padding: 14px;
+  .agendamento-enviado__acoes {
+    flex-direction: column;
   }
-  .opcao--consulta {
-    grid-template-columns: 50px minmax(0, 1fr);
-  }
-  .opcao__ilustracao {
-    width: 50px;
-    height: 50px;
-  }
-  .opcao__nome {
-    font-size: 17px;
-  }
-  .primeiro-horario {
-    gap: 12px;
-    padding: 10px 12px 10px 8px;
-  }
-  .primeiro-horario__ilustracao {
-    width: 44px;
-    height: 44px;
-  }
-  .primeiro-horario__rotulo {
-    font-size: 11px;
-    letter-spacing: 0.08em;
-  }
-  .primeiro-horario__quando {
-    font-size: 17px;
-  }
-  .primeiro-horario__acao {
-    padding: 8px 10px;
-    font-size: 13px;
-  }
-  .calendario {
-    padding: 10px 8px;
-  }
-  .calendario__semana,
-  .calendario__grade {
-    gap: 4px;
-  }
-  .calendario__dia {
-    min-height: 56px;
-    grid-template-rows: 12px auto 14px;
-    gap: 2px;
-    padding: 4px 0;
-    border-radius: 6px;
-  }
-  .calendario__vazio {
-    min-height: 56px;
-  }
-  .calendario__numero {
-    font-size: 17px;
-  }
-  .calendario__topo {
-    font-size: 9px;
-    line-height: 12px;
-    letter-spacing: 0.04em;
-  }
-  .calendario__livres {
-    font-size: 11px;
-    line-height: 14px;
-  }
-  .calendario__unidade,
-  .calendario__aviso {
-    display: none;
-  }
-  .calendario__legenda {
-    display: block;
-  }
-  .agendamento-horarios {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .agendamento-horario {
-    min-height: 46px;
-    font-size: 15px;
-  }
-  .agendamento__rodape-interno {
-    padding-inline: 16px;
-  }
+  /* rodapé em duas linhas: o resumo em cima, os botões embaixo */
   .agendamento__barra {
-    min-height: 68px;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'dica dica' 'voltar avancar';
+    gap: 8px 10px;
+    min-height: 0;
+    padding-block: 10px 12px;
+  }
+  .agendamento__dica {
+    grid-area: dica;
+    justify-content: flex-start;
+    font-size: 13.5px;
   }
   .agendamento__voltar {
-    width: 48px;
+    grid-area: voltar;
+    width: 52px;
     padding: 0;
   }
   .agendamento__voltar span {
     display: none;
   }
-  .agendamento__dica {
-    justify-content: flex-start;
-    font-size: 13.5px;
-    line-height: 1.3;
+  .agendamento__avancar {
+    grid-area: avancar;
+    min-width: 0;
   }
-  .agendamento__dica span {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    white-space: normal;
+  /* no passo 1 não tem voltar: o botão ocupa a linha toda */
+  .agendamento__barra > .agendamento__avancar:nth-child(2) {
+    grid-column: 1 / -1;
   }
-  .agendamento__avancar-extra {
+}
+
+@media (max-width: 480px) {
+  /* etapas: a atual estica e mostra o nome; as outras ficam só no número */
+  .agendamento-etapas {
+    display: flex;
+  }
+  .agendamento-etapa {
+    flex: none;
+  }
+  .agendamento-etapa--atual {
+    flex: 1;
+  }
+  .agendamento-etapa:not(.agendamento-etapa--atual) .agendamento-etapa__texto {
     display: none;
   }
-  .agendamento__avancar {
-    min-width: 0;
-    padding: 0 20px;
+  .agendamento-etapa--atual button {
+    justify-content: center;
   }
-  .agendamento-concluido__titulo {
-    font-size: 40px;
+  .agendamento-calendario__semana,
+  .agendamento-calendario__grade {
+    gap: 4px;
   }
-  .agendamento-concluido__par {
-    grid-template-columns: 1fr;
+  .agendamento-dia {
+    height: 50px;
+    grid-template-rows: 12px 1fr 4px;
   }
-  .comanda__data {
-    font-size: 17px;
+  .agendamento-dia__topo {
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
   }
-  .comanda__hora {
-    font-size: 40px;
+  .agendamento-dia__numero {
+    font-size: 18px;
   }
-  .comanda__hora small {
+  /* "fechado" não cabe na casinha: o dia riscado já diz (e o leitor de tela ouve) */
+  .agendamento-dia__aviso {
+    display: none;
+  }
+  .agendamento-horarios {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .agendamento__marca {
+    gap: 10px;
     font-size: 16px;
   }
-  .carimbo {
-    font-size: 12px;
+  /* só o X: o botão continua dizendo "Fechar agendamento" para o leitor de tela */
+  .agendamento__fechar span {
+    display: none;
   }
 }

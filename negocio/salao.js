@@ -1,7 +1,7 @@
 /**
  * ============================================================
  *  CONFIGURAÇÃO DO SALÃO — edite este arquivo.
- *  Site e servidor de agendamento leem tudo daqui.
+ *  O site e o agendamento pelo WhatsApp leem tudo daqui.
  *
  *  Regra do site: nada de informação inventada.
  *  Tudo que está aqui foi tirado do Instagram oficial
@@ -52,14 +52,14 @@ export const salao = {
 
   /**
    * ⚠ PREENCHER: quando o horário abaixo for o horário REAL do salão,
-   * troque para true. Aí o site passa a mostrar a tabela de horários,
-   * o selo "aberto agora" e a prévia de horários livres.
+   * troque para true. Aí o site passa a mostrar a tabela de horários
+   * e o selo "aberto agora". O agendamento usa estes horários de qualquer jeito.
    */
   horariosConfirmados: false,
 }
 
 /**
- * Horário que a agenda online usa para oferecer horários.
+ * Horário de funcionamento: é dele que saem os horários que o agendamento oferece.
  * 0 = domingo … 6 = sábado. null = fechado.
  * ⚠ PREENCHER com o horário real.
  */
@@ -78,10 +78,9 @@ export const datasFechadas = ['2026-12-25', '2027-01-01']
 
 export const regrasAgendamento = {
   intervaloHorarios: 30, // de quantos em quantos minutos os horários começam
-  antecedenciaMinima: 60, // antecedência mínima para agendar online
-  diasAFrente: 30, // até quantos dias à frente a agenda abre
-  horasParaCancelar: 2, // cliente pode cancelar online até X horas antes
-  maximoPorTelefone: 3, // agendamentos futuros por telefone
+  antecedenciaMinima: 60, // hoje, só horários a partir de agora + este tempo (minutos)
+  diasAFrente: 30, // até quantos dias à frente dá para pedir horário
+  maximoServicos: 4, // serviços por pedido
 }
 
 /**
@@ -97,9 +96,9 @@ export const areas = [
 
 /**
  * Serviços — somente os que o salão divulga no Instagram.
- * duracao (minutos): usado SÓ pela agenda para reservar o tempo. Não aparece no site.  ⚠ PREENCHER
+ * duracao (minutos): usado SÓ para não oferecer horário que acabaria depois de fechar. Não aparece no site.  ⚠ PREENCHER
  * preco: deixe null enquanto não tiver o valor oficial (o site não mostra preço nenhum).
- * sobConsulta: true -> não agenda online, leva para o WhatsApp.
+ * sobConsulta: true -> não entra no pedido, vira um link para combinar direto no WhatsApp.
  * icone: desenho usado no site (tesoura, navalha, secador, tranca, batom, alianca, esmalte, folha, chama).
  */
 export const servicos = [
@@ -112,21 +111,6 @@ export const servicos = [
   { id: 'unhas', area: 'unhas', nome: 'Unhas', icone: 'esmalte', descricao: 'Mão, pé ou os dois: especifique na observação.', duracao: 60, preco: null },
   { id: 'limpeza-pele', area: 'estetica', nome: 'Limpeza de pele', icone: 'folha', descricao: 'Cuidado facial feito no salão.', duracao: 60, preco: null },
   { id: 'cone-hindu', area: 'estetica', nome: 'Cone hindu', icone: 'chama', descricao: 'Terapia com cone de cera nos ouvidos.', duracao: 40, preco: null },
-]
-
-/**
- * Agendas. Cada agenda atende uma área e recebe um cliente por vez.
- * Para ter mais de uma pessoa na mesma área (ex.: dois barbeiros),
- * crie uma agenda por pessoa com o nome real, por exemplo:
- *   { id: 'joao', nome: 'João', funcao: 'Barbeiro', areas: ['barbearia'] }
- * Com mais de uma agenda na área, o site pergunta "Com quem?" no agendamento.
- * dias (opcional): dias da semana em que a agenda funciona (0–6).
- */
-export const profissionais = [
-  { id: 'barbearia', nome: 'Barbearia', funcao: 'Corte e barba', areas: ['barbearia'] },
-  { id: 'salao', nome: 'Salão', funcao: 'Cabelo, tranças e make', areas: ['salao'] },
-  { id: 'unhas', nome: 'Unhas', funcao: 'Manicure e pedicure', areas: ['unhas'] },
-  { id: 'estetica', nome: 'Estética', funcao: 'Limpeza de pele e cone hindu', areas: ['estetica'] },
 ]
 
 /**
@@ -196,7 +180,6 @@ export const avaliacoesGoogle = { nota: '5,0', total: 148 }
  * ============================================================ */
 
 export const servicoPorId = Object.fromEntries(servicos.map((servico) => [servico.id, servico]))
-export const profissionalPorId = Object.fromEntries(profissionais.map((profissional) => [profissional.id, profissional]))
 export const areaPorId = Object.fromEntries(areas.map((area) => [area.id, area]))
 
 export const horaParaMinutos = (horaTexto) => {
@@ -235,12 +218,10 @@ export function agoraNoSalao(data = new Date()) {
   return { data: `${partes.year}-${partes.month}-${partes.day}`, minutos: Number(partes.hour) * 60 + Number(partes.minute) }
 }
 
-/** [abre, fecha] em minutos para a data (e agenda), ou null se fechado. */
-export function expedienteDoDia(dataTexto, profissional) {
+/** [abre, fecha] em minutos para a data, ou null se fechado. */
+export function expedienteDoDia(dataTexto) {
   if (datasFechadas.includes(dataTexto)) return null
-  const diaSemana = diaDaSemana(dataTexto)
-  if (profissional?.dias && !profissional.dias.includes(diaSemana)) return null
-  const faixa = horarios[diaSemana]
+  const faixa = horarios[diaDaSemana(dataTexto)]
   if (!faixa) return null
   return [horaParaMinutos(faixa[0]), horaParaMinutos(faixa[1])]
 }
@@ -262,72 +243,31 @@ export function totalDosServicos(idsServicos) {
   return { duracao, preco: temPreco ? preco : null, aPartirDe }
 }
 
-/** Agendas que atendem TODOS os serviços escolhidos. */
-export function listarProfissionaisAptos(idsServicos) {
-  const areasEscolhidas = [...new Set(idsServicos.map((id) => servicoPorId[id]?.area).filter(Boolean))]
-  return profissionais.filter((profissional) => areasEscolhidas.every((area) => profissional.areas.includes(area)))
-}
-
-/** Valida a lista de serviços. Retorna mensagem de erro ou null. */
-export function validarServicos(idsServicos) {
-  if (!Array.isArray(idsServicos) || idsServicos.length === 0) return 'Escolha pelo menos um serviço.'
-  if (idsServicos.length > 4) return 'Máximo de 4 serviços por agendamento.'
-  if (new Set(idsServicos).size !== idsServicos.length) return 'Serviço repetido.'
-  for (const id of idsServicos) {
-    const servico = servicoPorId[id]
-    if (!servico) return 'Serviço inválido.'
-    if (servico.sobConsulta) return `${servico.nome}: combine direto pelo WhatsApp.`
-  }
-  if (listarProfissionaisAptos(idsServicos).length === 0) return 'Esses serviços são de áreas diferentes. Faça um agendamento para cada.'
-  return null
-}
-
-/** A data está dentro da janela de agendamento? */
-export function dataAgendavel(dataTexto, agora = agoraNoSalao()) {
-  if (!dataValida(dataTexto)) return false
-  return dataTexto >= agora.data && dataTexto <= somarDias(agora.data, regrasAgendamento.diasAFrente)
-}
-
-/** O expediente do dia já acabou para um serviço dessa duração? (distingue "encerrado" de "lotado") */
-export function expedienteEncerrado(data, duracao = 0, agora = agoraNoSalao()) {
-  if (data !== agora.data) return data < agora.data
-  const aberto = expedienteDoDia(data)
-  return !aberto || agora.minutos + regrasAgendamento.antecedenciaMinima + duracao > aberto[1]
-}
-
-const seSobrepoem = (inicioA, fimA, inicioB, fimB) => inicioA < fimB && inicioB < fimA
-
 /**
- * Calcula horários livres.
- * ocupados: [{ idProfissional, inicio, fim }] (agendamentos ativos)
- * bloqueios: [{ idProfissional|null, inicio, fim }] (idProfissional null = salão inteiro)
- * Retorna [{ hora:'HH:MM', inicio, profissionais:[ids livres] }]
+ * Horários que o agendamento oferece num dia ('HH:MM'): de intervaloHorarios em intervaloHorarios,
+ * da abertura até o último que ainda cabe o serviço antes de fechar; hoje, só a partir de agora mais
+ * a antecedência mínima. O site não sabe quem já marcou: é o horário que a pessoa pede, e a equipe
+ * confirma na conversa do WhatsApp.
  */
-export function calcularHorariosLivres({ data, idsServicos, idProfissional = 'qualquer', ocupados = [], bloqueios = [], agora = agoraNoSalao(), ignorarAntecedencia = false }) {
+export function horariosDoDia(data, duracao, agora = agoraNoSalao()) {
   if (!dataValida(data) || data < agora.data) return []
-  const { duracao } = totalDosServicos(idsServicos)
-  if (duracao <= 0) return []
-  let profissionais = listarProfissionaisAptos(idsServicos)
-  if (idProfissional !== 'qualquer') profissionais = profissionais.filter((profissional) => profissional.id === idProfissional)
-
-  const inicioMinimo = data === agora.data ? agora.minutos + (ignorarAntecedencia ? 0 : regrasAgendamento.antecedenciaMinima) : -1
-  const porInicio = new Map()
-
-  for (const profissional of profissionais) {
-    const aberto = expedienteDoDia(data, profissional)
-    if (!aberto) continue
-    const [abertura, fechamento] = aberto
-    const ocupadosDoProfissional = ocupados.filter((ocupado) => ocupado.idProfissional === profissional.id)
-    const bloqueiosDoProfissional = bloqueios.filter((bloqueio) => bloqueio.idProfissional == null || bloqueio.idProfissional === profissional.id)
-    for (let inicio = abertura; inicio + duracao <= fechamento; inicio += regrasAgendamento.intervaloHorarios) {
-      if (inicio < inicioMinimo) continue
-      const fim = inicio + duracao
-      if (ocupadosDoProfissional.some((ocupado) => seSobrepoem(inicio, fim, ocupado.inicio, ocupado.fim))) continue
-      if (bloqueiosDoProfissional.some((bloqueio) => seSobrepoem(inicio, fim, bloqueio.inicio, bloqueio.fim))) continue
-      if (!porInicio.has(inicio)) porInicio.set(inicio, [])
-      porInicio.get(inicio).push(profissional.id)
-    }
+  const aberto = expedienteDoDia(data)
+  if (!aberto) return []
+  const [abertura, fechamento] = aberto
+  const tempo = Math.max(duracao, regrasAgendamento.intervaloHorarios)
+  const inicioMinimo = data === agora.data ? agora.minutos + regrasAgendamento.antecedenciaMinima : -1
+  const lista = []
+  for (let inicio = abertura; inicio + tempo <= fechamento; inicio += regrasAgendamento.intervaloHorarios) {
+    if (inicio >= inicioMinimo) lista.push(minutosParaHora(inicio))
   }
+  return lista
+}
 
-  return [...porInicio.entries()].sort((a, b) => a[0] - b[0]).map(([inicio, ids]) => ({ hora: minutosParaHora(inicio), inicio, profissionais: ids }))
+/** Os dias que dá para pedir, de hoje até diasAFrente: [{ data, aberto, horarios: quantos horários sobram }] */
+export function diasDoAgendamento(duracao, agora = agoraNoSalao()) {
+  return Array.from({ length: regrasAgendamento.diasAFrente + 1 }, (_, i) => {
+    const data = somarDias(agora.data, i)
+    const aberto = Boolean(expedienteDoDia(data))
+    return { data, aberto, horarios: aberto ? horariosDoDia(data, duracao, agora).length : 0 }
+  })
 }

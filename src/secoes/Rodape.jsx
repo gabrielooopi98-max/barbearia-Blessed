@@ -1,6 +1,5 @@
 import { salao } from '../../negocio/salao.js'
 import { LINK_ROTA, LINK_INSTAGRAM, linkWhatsApp } from '../integracoes/links.js'
-import { useAgendamento } from '../agendamento/contextoAgendamento.js'
 import { Icone } from '../componentes/Icone.jsx'
 import { resumoDosHorarios } from '../formatacao/horarios.js'
 import { SeloDaMarca } from '../componentes/Marca.jsx'
@@ -10,7 +9,6 @@ import { LINKS_NAVEGACAO } from './navegacao.js'
    da página (endereço, contato, horários, atalhos) e a linha legal com "voltar ao topo".
    Sem botão de agendar: ele já está no cabeçalho, no banner, em cada serviço e na barra do celular. */
 export function Rodape() {
-  const { abrirMeusHorarios, totalMeusHorarios } = useAgendamento()
   const endereco = salao.endereco
 
   return (
@@ -84,11 +82,6 @@ export function Rodape() {
                 {link.rotulo}
               </a>
             ))}
-            {totalMeusHorarios > 0 && (
-              <button type="button" className="rodape__meus-horarios" onClick={abrirMeusHorarios}>
-                Meus horários ({totalMeusHorarios})
-              </button>
-            )}
           </nav>
         </div>
 
@@ -97,7 +90,6 @@ export function Rodape() {
             © {new Date().getFullYear()} {salao.nomeCompleto}
           </span>
           <span className="rodape__links">
-            <a href="/admin">Área da equipe</a>
             <a href="#inicio">
               Voltar ao topo <span aria-hidden="true">↑</span>
             </a>

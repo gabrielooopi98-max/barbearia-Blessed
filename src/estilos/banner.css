@@ -343,28 +343,3 @@
 .banner__acoes .botao--contorno {
   --fundo: rgba(11, 11, 11, 0.5);
 }
-.proximo-horario {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  font-size: 15px;
-  color: var(--sobre-escuro-2);
-  text-align: left;
-  border-bottom: 1px solid var(--linha-escura);
-  padding-bottom: 6px;
-}
-.proximo-horario strong {
-  color: #fff;
-  font-weight: 600;
-}
-.proximo-horario:hover strong {
-  color: var(--vermelho);
-}
-.proximo-horario__ponto {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #6bd38a;
-  flex: none;
-}

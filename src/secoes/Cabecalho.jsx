@@ -29,7 +29,7 @@ function SituacaoOuEndereco({ className = '' }) {
 }
 
 export function Cabecalho() {
-  const { abrirAgendamento, abrirMeusHorarios, totalMeusHorarios } = useAgendamento()
+  const { abrirAgendamento } = useAgendamento()
   const [rolou, setRolou] = useState(false)
   const [menuAberto, setMenuAberto] = useState(false)
 
@@ -60,11 +60,6 @@ export function Cabecalho() {
           ))}
         </nav>
         <div className="cabecalho__acoes">
-          {totalMeusHorarios > 0 && (
-            <button className="link-meus-horarios" onClick={abrirMeusHorarios}>
-              Meus horários <span className="link-meus-horarios__contagem">{totalMeusHorarios}</span>
-            </button>
-          )}
           {salao.horariosConfirmados && <SituacaoOuEndereco className="cabecalho__situacao" />}
           <a className="cabecalho__instagram" href={LINK_INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label={`Instagram @${salao.instagram}`}>
             <span className="cabecalho__icone">
@@ -91,7 +86,7 @@ export function Cabecalho() {
 }
 
 function MenuCelular({ aoFechar }) {
-  const { abrirAgendamento, abrirMeusHorarios, totalMeusHorarios } = useAgendamento()
+  const { abrirAgendamento } = useAgendamento()
   useTravarRolagem(true)
   const ref = usePrenderFoco(true, aoFechar)
   return (
@@ -119,17 +114,6 @@ function MenuCelular({ aoFechar }) {
         </a>
       </div>
       <div className="menu-celular__rodape">
-        {totalMeusHorarios > 0 && (
-          <button
-            className="botao botao--contorno botao--grande"
-            onClick={() => {
-              aoFechar()
-              abrirMeusHorarios()
-            }}
-          >
-            Meus horários ({totalMeusHorarios})
-          </button>
-        )}
         <button
           className="botao botao--vermelho botao--grande"
           onClick={() => {

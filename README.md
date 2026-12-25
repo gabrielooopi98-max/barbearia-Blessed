@@ -1,81 +1,82 @@
-# Blessed Salão e Barbearia — site + agendamento
+# Blessed Salão e Barbearia — site + agendamento pelo WhatsApp
 
-Site da Blessed (Av. das Nações, Aparecida de Goiânia) com agenda online própria e painel da equipe.
+Site da Blessed (Av. das Nações, Aparecida de Goiânia). O cliente escolhe o serviço, o dia e o horário no site, e o site monta a mensagem e abre o WhatsApp da casa com ela pronta. O cliente só toca em Enviar, e a equipe confirma o horário (ou sugere outro) na conversa.
+
+É um site estático: não tem servidor nem banco de dados.
 
 ## Rodar
 
 ```bash
 npm install
-npm run dev          # site + agenda em http://localhost:5173  (painel: /admin)
+npm run dev        # http://localhost:5173
 ```
 
-Produção (precisa de um servidor Node 22.13+, por exemplo VPS, Render ou Railway):
+## Publicar
 
 ```bash
-npm run build
-ADMIN_PASSWORD="uma-senha-forte" npm start      # porta 3001 (mude com PORT)
+npm run build      # gera a pasta dist/
+npm run preview    # confere a versão final em http://localhost:4173
 ```
 
-- `ADMIN_PASSWORD`: senha do painel `/admin`. Sem ela o servidor usa `blessed2026` e avisa no terminal.
-- `DB_PATH`: onde fica o banco SQLite (padrão `data/agenda.db`). Faça backup desse arquivo.
+A pasta `dist/` pode ir para qualquer hospedagem de site estático (Netlify, Vercel, Cloudflare Pages, GitHub Pages, hospedagem comum).
 
-Se o site for publicado só como estático (sem o servidor), o agendamento continua funcionando: o pedido vai pronto para o WhatsApp do salão.
+## Como funciona o agendamento
+
+1. **Serviço.** Separado por área (Barbearia, Salão, Unhas, Estética), até 4 por pedido. "Noivas" não entra no pedido: abre uma conversa no WhatsApp para combinar direto.
+2. **Dia e horário.** Os horários saem do horário de funcionamento em `negocio/salao.js` (`horarios`), de 30 em 30 minutos, com 1 hora de antecedência para hoje e até 30 dias à frente (`regrasAgendamento`). O site não sabe quais horários já estão ocupados: o cliente escolhe o que prefere, e a equipe confirma no WhatsApp.
+3. **Enviar.** O nome e uma observação opcional. O botão abre `wa.me/<número>` com a mensagem pronta, por exemplo:
+
+```
+Olá, Blessed! Quero agendar um horário:
+
+*Serviços:* Corte + Barba
+*Dia:* Sábado, 26 de dezembro
+*Horário:* 10:30
+*Nome:* João
+*Observação:* Degradê baixo
+
+Esse horário está livre? (pedido feito pelo site)
+```
+
+O número do WhatsApp fica em `salao.whatsapp`. O nome pode ficar lembrado no aparelho do cliente (localStorage, chave `blessed:cliente`); nada sai do aparelho além da mensagem que o próprio cliente envia. O botão voltar do celular e a tecla Esc fecham o agendamento.
 
 ## Antes de publicar: preencher `negocio/salao.js`
 
-O site não mostra nenhuma informação inventada. O que não foi confirmado fica só como configuração interna:
+O site não mostra nenhuma informação inventada. O que ainda não foi confirmado fica só como configuração interna:
 
 | Item | Situação |
 | --- | --- |
-| Horário de funcionamento (`horarios`) | **Preencher.** Depois troque `horariosConfirmados` para `true`: aí o site mostra a tabela de horários, o "aberto agora" e a prévia de horários livres. |
-| Duração de cada serviço (`duracao`) | **Preencher.** Só a agenda usa (não aparece no site). |
+| Horário de funcionamento (`horarios`) | **Preencher.** O agendamento já oferece horários a partir dele. Depois troque `horariosConfirmados` para `true`: aí o site mostra a tabela de horários e o "aberto agora". |
+| Duração de cada serviço (`duracao`) | **Preencher.** Define até que horas um serviço pode começar no dia (não aparece no site). |
 | Preços (`preco`) | Deixe `null` até ter os valores oficiais. Com valor, ele aparece no agendamento. |
-| Equipe (`profissionais`) | Hoje há uma agenda por área (Barbearia, Salão, Unhas, Estética). Para dois barbeiros, crie uma agenda por pessoa com o nome real. |
-| Número do endereço | Só "Av. das Nações" está confirmado. |
 | Fotos (`galeria`) | Coloque fotos reais em `public/fotos/` e liste no arquivo. |
 | Logo | `public/logo-blessed.png` tem 150 px. Troque por uma versão em alta resolução (PNG ou SVG). |
 
 ## Estrutura
 
-Nomes de pastas, arquivos, componentes, funções e classes em português. Ficam em inglês só os nomes que pertencem a tecnologias externas (React, Vite, Node, DOM, `use…` dos hooks do React) e as colunas do banco SQLite, para não mexer em dados já gravados.
+Nomes de pastas, arquivos, componentes, funções e classes em português. Ficam em inglês só os nomes que pertencem a tecnologias externas (React, Vite, DOM, `use…` dos hooks do React).
 
 ```
-negocio/salao.js          configuração do salão e regra de horários livres (usada pelo site e pelo servidor)
-servidor/                 API de agendamento (Node + SQLite nativo); impede dois clientes no mesmo horário
-  index.js                servidor de produção (site + API)
-  api.js                  rotas /api/... e regras de agendamento
-  bancoDeDados.js         abre o SQLite e cria as tabelas
+negocio/salao.js          dados do salão, serviços, horário de funcionamento e cálculo dos horários do agendamento
 src/
   main.jsx                entrada do React
-  Aplicativo.jsx          escolhe entre o site e o painel da equipe (/admin)
+  Aplicativo.jsx          envolve a página com o agendamento
   PaginaInicial.jsx       monta a página: cabeçalho, seções, rodapé
   secoes/                 partes da página: Cabecalho, BannerPrincipal, Servicos, SecaoInstagram, OndeFica, Rodape, BarraCelular
   componentes/            peças reutilizáveis: Icone, Ilustracao, Marca, Titulo
-  agendamento/            fluxo de agendamento: ProvedorAgendamento (estado global), PainelAgendamento, Etapas, Comanda, Confirmacao, MeusHorarios
-  administracao/          PainelDaEquipe (agenda do dia, encaixes e bloqueios)
-  integracoes/            apiAgenda (chamadas à API), armazenamentoLocal, arquivoAgenda (.ics), links (WhatsApp, Instagram, Maps)
-  hooks/                  useDadosRemotos, useAgoraNoSalao, modal (trava a rolagem e prende o foco)
-  formatacao/             datas, horarios, precos, telefone
-  ilustracoes/desenhos.js ilustrações em SVG feitas para o site (adesivos dos serviços)
-  estilos/                principal.css importa as partes na ordem da cascata (base, botões, cabeçalho, banner, seções, agendamento, responsivo, painel)
+  agendamento/            ProvedorAgendamento (abre e fecha), PainelAgendamento (passos e barra), Etapas (serviço, dia e horário, envio),
+                          mensagemDoPedido (monta o texto e o link do WhatsApp), PreviaDaMensagem (balão com a mensagem)
+  integracoes/            armazenamentoLocal (nome lembrado), links (WhatsApp, Instagram, Maps)
+  hooks/                  useAgoraNoSalao, modal (trava a rolagem e prende o foco)
+  formatacao/             datas, horarios, precos
+  ilustracoes/desenhos.js ilustrações em SVG feitas para o site
+  estilos/                principal.css importa as partes na ordem da cascata (base, botões, cabeçalho, banner, seções, agendamento, responsivo)
 ```
 
-O agendamento é uma página própria: etapas com o que já foi escolhido, "primeiro horário livre", calendário com quantos horários sobram por dia e a comanda ao lado, que vai se preenchendo até virar o comprovante. O botão voltar do celular fecha o agendamento.
-
-### API
-
-| Rota | Uso |
-| --- | --- |
-| `GET /api/saude` | servidor no ar |
-| `GET /api/dias`, `GET /api/horarios` | dias com vaga e horários livres (`servicos`, `profissional`, `data`) |
-| `POST /api/agendamentos` | novo agendamento |
-| `GET /api/agendamentos/:id`, `POST /api/agendamentos/:id/cancelar` | consultar e cancelar (com o token do cliente) |
-| `/api/equipe/agenda`, `/api/equipe/agendamentos`, `/api/equipe/bloqueios` | painel da equipe (senha) |
-
-A situação de um agendamento vai na API como `confirmado`, `atendido`, `faltou` ou `cancelado`; o servidor converte para os valores gravados no banco.
+A versão anterior, com servidor próprio, banco SQLite, "Meus horários" e painel da equipe (`/admin`), está no primeiro commit do repositório, caso precise voltar a ela.
 
 ## Identidade visual
 
-- Cores do logo: preto, vermelho e o branco rosado do "Blessed".
-- Fontes: Archivo Black nos títulos, Archivo no texto e nas etiquetas, Kaushan Script só no topo, no quadro de serviços, no rodapé e na confirmação do agendamento.
-- Cada seção traz um elemento da barbearia: a cadeira e o letreiro (topo), o quadro de letras (serviços), o ticket picotado (agenda), o toldo (onde fica) e o piso xadrez (rodapé).
+- Cores: preto, branco e vermelho (do logo).
+- Fontes: Archivo Black e Archivo itálico 900 nos títulos e nas placas inclinadas, Archivo no texto e nas etiquetas.
+- O agendamento segue o banner: fundo preto, placas vermelhas inclinadas nos títulos e nos números dos passos, linhas finas e o balão da mensagem como no WhatsApp.

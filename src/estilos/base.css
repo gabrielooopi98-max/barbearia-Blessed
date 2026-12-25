@@ -1,8 +1,8 @@
 /* ==========================================================
    Blessed Salão e Barbearia — identidade visual
    Cores: preto, branco e o vermelho do logo. Nada de marrom nem de tons quentes.
-   Letreiro: Archivo Black. Texto e etiquetas: Archivo (largura variável).
-   Pincelada (Kaushan Script) só no carimbo do agendamento.
+   Letreiro: Archivo Black. Texto e etiquetas: Archivo (largura variável). Placas e títulos do
+   banner e do agendamento: Archivo itálica, peso 900.
    ========================================================== */
 
 :root {
@@ -38,7 +38,6 @@
   --destaque: var(--vermelho);
 
   --letreiro: 'Archivo Black', 'Arial Black', sans-serif;
-  --manuscrita: 'Kaushan Script', 'Brush Script MT', cursive;
   --sem-serifa: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --condensada: 'Archivo', 'Arial Narrow', sans-serif; /* usado com font-stretch */
   --placa: 'Archivo', 'Arial Black', sans-serif; /* letreiro das placas do banner: usado em itálico, peso 900 */
@@ -72,7 +71,7 @@ body {
   font-family: var(--sem-serifa);
   font-size: 16.5px;
   line-height: 1.55;
-  font-synthesis: none; /* Archivo Black e Kaushan têm um peso só: nada de negrito falso */
+  font-synthesis: none; /* Archivo Black tem um peso só: nada de negrito falso */
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }

@@ -1,37 +1,28 @@
+/* O que o site guarda no aparelho: só o nome de quem já pediu horário (quando a pessoa deixa),
+   para não precisar digitar de novo. A chave é a mesma de antes, então quem já tinha salvo continua. */
 const CHAVE_PERFIL = 'blessed:cliente'
-const CHAVE_AGENDAMENTOS = 'blessed:agendamentos'
 
-const ler = (chave, padrao) => {
+export function carregarNome() {
   try {
-    const valor = JSON.parse(localStorage.getItem(chave))
-    return valor ?? padrao
+    const perfil = JSON.parse(localStorage.getItem(CHAVE_PERFIL))
+    return typeof perfil?.nome === 'string' ? perfil.nome : ''
   } catch {
-    return padrao
+    return ''
   }
 }
-const gravar = (chave, valor) => {
+
+export function salvarNome(nome) {
   try {
-    localStorage.setItem(chave, JSON.stringify(valor))
+    localStorage.setItem(CHAVE_PERFIL, JSON.stringify({ nome }))
   } catch {
     /* modo privado ou armazenamento cheio: segue sem salvar */
   }
 }
 
-export const carregarPerfil = () => ler(CHAVE_PERFIL, null)
-export const salvarPerfil = (perfil) => gravar(CHAVE_PERFIL, perfil)
-export const apagarPerfil = () => {
+export function apagarNome() {
   try {
     localStorage.removeItem(CHAVE_PERFIL)
   } catch {
     /* ignora */
   }
 }
-
-/** Agendamentos feitos neste aparelho: [{ id, token, agendamento }] */
-export const carregarMeusAgendamentos = () => {
-  const lista = ler(CHAVE_AGENDAMENTOS, [])
-  return Array.isArray(lista) ? lista.filter((item) => item && item.id && item.token && item.agendamento) : []
-}
-export const salvarMeuAgendamento = (registro) => gravar(CHAVE_AGENDAMENTOS, [registro, ...carregarMeusAgendamentos().filter((item) => item.id !== registro.id)].slice(0, 20))
-export const atualizarMeuAgendamento = (id, agendamento) => gravar(CHAVE_AGENDAMENTOS, carregarMeusAgendamentos().map((item) => (item.id === id ? { ...item, agendamento } : item)))
-export const removerMeuAgendamento = (id) => gravar(CHAVE_AGENDAMENTOS, carregarMeusAgendamentos().filter((item) => item.id !== id))

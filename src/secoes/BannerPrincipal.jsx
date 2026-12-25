@@ -1,11 +1,9 @@
 import { Fragment } from 'react'
 import { salao, servicos } from '../../negocio/salao.js'
-import { diaRelativo } from '../formatacao/datas.js'
 import { linkWhatsApp } from '../integracoes/links.js'
 import { useAgendamento } from '../agendamento/contextoAgendamento.js'
 import { Icone } from '../componentes/Icone.jsx'
 import { SeloDaMarca } from '../componentes/Marca.jsx'
-import { SERVICO_DA_PREVIA } from '../agendamento/previa.js'
 
 /* fotos de trabalhos reais, tiradas do Instagram da casa: barbearia de um lado, salão do outro */
 const FOTOS_BANNER = [
@@ -29,7 +27,7 @@ function PontoDeServico({ entreGrupos = false }) {
   )
 }
 
-export function BannerPrincipal({ previa }) {
+export function BannerPrincipal() {
   const { abrirAgendamento } = useAgendamento()
   const equipe = salao.equipe?.length ? salao.equipe.join(' e ') : null
   return (
@@ -93,17 +91,6 @@ export function BannerPrincipal({ previa }) {
               <Icone nome="whatsapp" /> Chamar no WhatsApp
             </a>
           </div>
-
-          {previa?.proximo && (
-            <button className="proximo-horario" onClick={() => abrirAgendamento({ idServico: SERVICO_DA_PREVIA.id, data: previa.proximo.data })}>
-              <span className="proximo-horario__ponto" aria-hidden="true" />
-              Próximo horário livre para {SERVICO_DA_PREVIA.nome.toLowerCase()}:{' '}
-              <strong>
-                {diaRelativo(previa.proximo.data, previa.hoje).toLowerCase()}, {previa.proximo.hora}
-              </strong>
-              <Icone nome="seta" tamanho={16} />
-            </button>
-          )}
         </div>
       </div>
     </section>
