@@ -1,0 +1,15 @@
+/* ---------- seções ---------- */
+
+.secao {
+  padding-block: clamp(72px, 9vw, 120px);
+  position: relative;
+}
+.secao--escura {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 255, 255, 0.035), transparent 70%),
+    var(--carvao);
+}
+.secao--clara {
+  background: var(--papel);
+  color: var(--tinta);
+}

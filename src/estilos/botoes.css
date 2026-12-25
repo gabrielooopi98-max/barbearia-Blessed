@@ -1,0 +1,118 @@
+/* ---------- botões ---------- */
+
+/* Botões calmos: cor chapada, cantos suaves e letra normal, sem caixa alta.
+   Ao passar o mouse, sobem um pouco com uma sombra macia. */
+.botao {
+  --fundo: var(--tinta);
+  --texto: #fff;
+  --borda: var(--fundo);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  background: var(--fundo);
+  color: var(--texto);
+  border: 1.5px solid var(--borda);
+  border-radius: 4px;
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 800;
+  font-size: 14.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.2s var(--suavizacao),
+    color 0.2s var(--suavizacao),
+    border-color 0.2s var(--suavizacao),
+    box-shadow 0.25s var(--suavizacao),
+    transform 0.25s var(--suavizacao);
+}
+.botao svg {
+  flex: none;
+  transition: transform 0.2s var(--suavizacao);
+}
+.botao:hover:not(:disabled) .icone-seta {
+  transform: translateX(3px);
+}
+@media (hover: hover) {
+  .botao:hover:not(:disabled, .estado-desativado) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.55);
+  }
+}
+.botao:active:not(:disabled, .estado-desativado) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+.botao:disabled,
+.botao.estado-desativado {
+  opacity: 0.38;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .botao,
+  .botao:hover:not(:disabled, .estado-desativado),
+  .botao:active:not(:disabled, .estado-desativado) {
+    transform: none;
+  }
+}
+.botao:hover:not(:disabled) {
+  --fundo: var(--vermelho);
+  --borda: var(--vermelho);
+}
+.botao--vermelho,
+.botao--destaque {
+  --fundo: var(--vermelho);
+  --borda: var(--vermelho);
+}
+.botao--vermelho:hover:not(:disabled),
+.botao--destaque:hover:not(:disabled) {
+  --fundo: var(--vermelho-2);
+  --borda: var(--vermelho-2);
+}
+.botao--escuro {
+  --fundo: var(--carvao);
+}
+.botao--contorno {
+  --fundo: transparent;
+  --texto: var(--sobre-escuro);
+  --borda: var(--linha-escura-2);
+}
+:is(.banner, .rodape, .barra-celular, .menu-celular, .secao--escura) .botao--contorno {
+  --texto: var(--branco-gelo);
+  --borda: rgba(255, 255, 255, 0.5);
+}
+.botao--contorno:hover:not(:disabled) {
+  --fundo: var(--branco-gelo);
+  --texto: var(--carvao);
+  --borda: var(--branco-gelo);
+}
+.botao--discreto {
+  --fundo: transparent;
+  --texto: var(--tinta);
+  --borda: var(--linha-forte);
+}
+.botao--discreto:hover:not(:disabled) {
+  --fundo: var(--tinta);
+  --texto: #fff;
+  --borda: var(--tinta);
+}
+.botao--grande {
+  min-height: 56px;
+  padding: 0 30px;
+  font-size: 15.5px;
+}
+.botao--pequeno {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+.botao--largura-total {
+  width: 100%;
+}

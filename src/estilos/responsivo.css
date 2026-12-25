@@ -1,0 +1,646 @@
+/* ==========================================================
+   Responsivo
+   ========================================================== */
+
+@media (max-width: 1100px) {
+  .destaques {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+}
+
+/* notebook de tela baixa: selo e espaços um pouco menores, para os botões ficarem na primeira dobra */
+@media (min-width: 900px) and (max-height: 780px) {
+  .banner__grade {
+    --tamanho-selo: clamp(88px, 15.5svh, 150px);
+  }
+  .banner__corpo {
+    padding-block: 28px 36px;
+  }
+  .banner__selo {
+    margin-bottom: 18px;
+  }
+  .banner__servicos {
+    margin-top: 12px;
+  }
+  .banner__chamada {
+    margin-top: 22px;
+  }
+  .banner__acoes {
+    margin-top: 22px;
+  }
+}
+
+/* abaixo disso o fio ao lado da BARBEARIA ficaria um toco: sem fios */
+@media (max-width: 1359px) {
+  .banner__palavra::after {
+    display: none;
+  }
+}
+
+/* tablet em pé: como no desktop, as fotos ficam atrás do texto, uma de cada lado, e escurecem para
+   baixo sem sumir; a placa vira coluna (BARBEARIA + SALÃO), sem os fios dos lados */
+@media (max-width: 899px) {
+  .banner__grade {
+    --tamanho-selo: clamp(104px, 17cqw, 150px);
+    min-height: 0;
+  }
+  .banner__midia::after {
+    background:
+      linear-gradient(180deg, rgba(11, 11, 11, 0.3), rgba(11, 11, 11, 0.6) 14%, rgba(11, 11, 11, 0.6) 22%, rgba(11, 11, 11, 0.72) 48%, rgba(11, 11, 11, 0.8)),
+      linear-gradient(var(--rumo-emenda), rgba(11, 11, 11, 0.04), rgba(11, 11, 11, 0.3));
+  }
+  .banner__corpo {
+    justify-content: flex-start;
+    padding: clamp(96px, 20cqw, 170px) var(--margem-lateral) 52px;
+  }
+  .banner__titulo {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    font-size: clamp(2.6rem, 15cqw, 6rem);
+    line-height: 0.88;
+  }
+  .banner__palavra--esquerda,
+  .banner__palavra--direita {
+    justify-self: center;
+  }
+  .banner__mais {
+    font-size: 0.7em;
+  }
+  .banner__servicos {
+    margin-top: 18px;
+    font-size: 13px;
+    letter-spacing: 0.26em;
+  }
+  .banner__servicos-ponto {
+    margin-inline: 0.64em 0.9em;
+  }
+  .banner__chamada {
+    margin-top: 28px;
+    font-size: clamp(1.3rem, 4.6cqw, 1.8rem);
+  }
+  .banner__chamada span {
+    display: block;
+  }
+}
+
+/* Celular: três faixas, como uma capa.
+   1. Em cima, a foto da barbearia inteira (quadrada, sem corte), com o endereço no alto.
+   2. No meio, a placa: BARBEARIA, o selo e SALÃO, empilhados e centrados na emenda das fotos. O selo
+      faz o papel do "+" e o fio vermelho da emenda passa por trás dele; BARBEARIA fica sobre a capa
+      do cliente, não sobre o rosto. Embaixo do SALÃO, os serviços.
+   3. Embaixo, sobre a foto do salão escurecida, o recado e os botões.
+   O espaço entre as palavras e o selo é sempre 16px; as medidas saem das variáveis abaixo. */
+@media (max-width: 640px) {
+  .banner__grade {
+    --altura-foto: min(100cqw, 460px);
+    --tamanho-selo: clamp(100px, 29cqw, 148px);
+    --tamanho-titulo-celular: clamp(2.6rem, 14.5cqw, 4.6rem);
+    --folga-selo: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--altura-foto) auto;
+  }
+  .banner__midia {
+    grid-column: 1;
+  }
+  .banner__midia--esquerda {
+    grid-row: 1;
+  }
+  .banner__midia--direita {
+    grid-row: 2;
+    border-top: 2px solid var(--vermelho);
+  }
+  /* as duas escurecem junto da emenda (onde fica a placa) no mesmo tom, então a passagem é contínua;
+     a de cima também no alto, onde fica o endereço; a de baixo fica atrás do recado e dos botões */
+  .banner__midia--esquerda::after {
+    background: linear-gradient(180deg, rgba(11, 11, 11, 0.8), rgba(11, 11, 11, 0.64) 12%, rgba(11, 11, 11, 0.14) 27%, rgba(11, 11, 11, 0.14) 48%, rgba(11, 11, 11, 0.68));
+  }
+  .banner__midia--direita::after {
+    background: linear-gradient(180deg, rgba(11, 11, 11, 0.68), rgba(11, 11, 11, 0.58) 16%, rgba(11, 11, 11, 0.74) 40%, rgba(11, 11, 11, 0.82));
+  }
+  .banner__midia--esquerda .banner__imagem {
+    object-position: 50% 50%;
+  }
+  .banner__midia--direita .banner__imagem {
+    object-position: 50% 24%;
+  }
+  .banner__corpo {
+    grid-row: 1 / -1;
+    grid-column: 1;
+    padding: 0 var(--margem-lateral) 44px;
+  }
+  /* 1. o endereço, no alto da foto de cima */
+  .banner__chapeu {
+    position: absolute;
+    top: 20px;
+    left: var(--margem-lateral);
+    right: var(--margem-lateral);
+    display: block;
+    margin: 0;
+    text-align: center;
+    text-wrap: balance;
+  }
+  /* o traço vermelho do meio vira uma barra no texto, para o endereço poder quebrar */
+  .banner__chapeu::before {
+    display: none;
+  }
+  .banner__chapeu > span + span::before {
+    content: '/';
+    margin: 0 0.5em 0 0.36em;
+    color: var(--vermelho);
+  }
+  .banner__chapeu::after {
+    display: none;
+  }
+  /* 2. a placa, centrada na emenda: a placa da BARBEARIA termina 16px acima do selo, a do SALÃO começa 16px abaixo */
+  .banner__titulo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: calc(var(--tamanho-selo) + 2 * var(--folga-selo));
+    margin-top: calc(var(--altura-foto) + 1px - var(--tamanho-selo) / 2 - var(--folga-selo) - var(--escala-placa) * (var(--tamanho-titulo-celular) + var(--placa-topo) + var(--placa-base)));
+    font-size: var(--tamanho-titulo-celular);
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+  }
+  /* quem faz o papel do "+" é o selo; o sinal fica só para leitores de tela */
+  .banner__mais {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .banner__selo {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--altura-foto) + 1px - var(--tamanho-selo) / 2);
+    left: calc(50% - var(--tamanho-selo) / 2);
+    margin: 0;
+  }
+  .banner__servicos {
+    margin-top: 16px;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    line-height: 1.7;
+  }
+  .banner__servicos-ponto {
+    margin-inline: 0.58em 0.8em;
+  }
+  /* sem as faixas dos cantos: no alto o endereço ocupa a largura toda e embaixo ficam os botões de
+     largura inteira; o fio vermelho da emenda, atrás do selo, já faz o papel dos fios do desktop */
+  .banner::before,
+  .banner::after {
+    display: none;
+  }
+  /* 3. recado e botões */
+  .banner__chamada {
+    margin-top: 30px;
+  }
+  .banner__acoes {
+    margin-top: 26px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .marca__cidade,
+  .cabecalho__numero {
+    display: none;
+  }
+}
+
+/* computador estreito: com o poste e a máquina dos lados, a coluna dos serviços fica curta;
+   a descrição desce para baixo do nome (como no celular) em vez de quebrar em várias linhas */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .catalogo__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 3px;
+  }
+  .catalogo__nome,
+  .catalogo__descricao {
+    grid-column: 1;
+  }
+  .catalogo__acao {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (max-width: 960px) {
+  :root {
+    --altura-cabecalho: 68px;
+  }
+  .navegacao,
+  .cabecalho__acoes > .botao,
+  .cabecalho__instagram,
+  .cabecalho__whatsapp,
+  .cabecalho__situacao {
+    display: none;
+  }
+  .botao-menu {
+    display: inline-flex;
+  }
+  .marca__logo {
+    width: 46px;
+    height: 46px;
+  }
+  .marca__palavra {
+    height: 24px;
+  }
+  /* rodapé: as colunas viram duas */
+  .rodape__colunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* tablet: serviços em uma coluna; os valores vão para depois da lista */
+@media (max-width: 1023px) {
+  /* Instagram: com o botão embaixo do texto, a câmera grande fica atrás do fim do @ (texto
+     branco, grande) e o coração de cima, sozinho no canto; as peças de baixo diminuem para
+     caber no respiro de baixo da seção, sem chegar nas legendas do "antes e depois" */
+  .instagram__fundo {
+    --largura-coracao: 110px;
+    --largura-camera-pequena: 240px;
+    background-position:
+      right calc(var(--borda-conteudo) + 140px) top calc(var(--largura-camera) * -0.24),
+      right calc(var(--borda-conteudo) * 0.4) top 24px,
+      right 0 bottom calc(var(--largura-camera-pequena) * -0.12),
+      left calc(var(--borda-conteudo) * 0.24) bottom 8px;
+  }
+  .servicos__grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .servicos__lateral {
+    display: contents;
+  }
+  .catalogo {
+    order: 1;
+  }
+  .valores {
+    order: 2;
+    margin-top: 0;
+  }
+  /* uma coluna: o desenho rola junto com a página, com o contorno preto. O poste fica ao lado
+     da abertura (só ela recua para dar lugar a ele, e a lista começa depois do fim do poste);
+     tesoura e máquina fecham a seção no canto de baixo, depois do botão dos valores. */
+  .servicos {
+    --arte-poste: clamp(300px, 100vw, 420px);
+    --arte-maquina: clamp(380px, 120vw, 540px);
+    --respiro-servicos: clamp(72px, 9vw, 120px);
+  }
+  .servicos__fundo::before {
+    position: static;
+    height: 100%;
+    background-size:
+      auto var(--arte-poste),
+      auto var(--arte-maquina);
+    background-position:
+      left calc(var(--arte-poste) * -0.05) top 0,
+      right calc(var(--arte-maquina) * -0.06) bottom 0;
+  }
+  .servicos__grade {
+    padding: var(--respiro-servicos) var(--margem-lateral) calc(var(--arte-maquina) * 0.56);
+  }
+  .servicos__cabecalho {
+    min-height: calc(var(--arte-poste) - var(--respiro-servicos) + 8px);
+    padding-left: calc(var(--arte-poste) * 0.12 + 14px); /* 0,12: o que aparece do poste */
+  }
+  /* Instagram: o botão desce para baixo do texto, e o @ fica com a largura toda */
+  .instagram__cabecalho {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .instagram__cabecalho .botao {
+    justify-self: start;
+  }
+  /* Onde fica: a rota desce para baixo do endereço; fachada e mapa em metades iguais */
+  .onde-fica__cabecalho {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .onde-fica__acoes {
+    align-items: flex-start;
+  }
+  .onde-fica__midia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .informacoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* antes e depois: um trabalho por linha, para as fotos não ficarem miúdas */
+@media (max-width: 900px) {
+  .antes-depois__lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  /* Instagram no celular: a câmera grande sobe para o canto de cima, acima do @; o coração de
+     cima sai do fundo e vai para o lado do título "Antes e depois", onde sobra espaço */
+  .instagram__fundo {
+    --largura-camera: 58vw;
+    --largura-camera-pequena: min(70vw, 300px);
+    --largura-coracao: min(38vw, 160px);
+    background:
+      url('/fundos/instagram-camera.webp') right -8vw top calc(var(--largura-camera) * -0.3) / var(--largura-camera) auto no-repeat,
+      url('/fundos/instagram-camera-pequena.webp') right 0 bottom calc(var(--largura-camera-pequena) * -0.12) / var(--largura-camera-pequena) auto no-repeat,
+      url('/fundos/instagram-coracao-esquerda.webp') left 4px bottom 6px / calc(var(--largura-coracao) * 0.86) auto no-repeat;
+  }
+  .antes-depois__cabecalho {
+    position: relative;
+  }
+  .antes-depois__cabecalho::after {
+    content: '';
+    position: absolute;
+    top: -22px;
+    right: 0;
+    width: min(19vw, 92px); /* do tamanho do título, sem descer para o texto embaixo */
+    aspect-ratio: 250 / 205;
+    background: url('/fundos/instagram-coracao-direita.webp') center / contain no-repeat;
+    pointer-events: none;
+  }
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  .banner__chapeu {
+    column-gap: 14px;
+    margin-bottom: 24px;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+  }
+  /* a linha de serviços não cabe inteira: a barbearia numa linha, o salão na outra */
+  .banner__servicos-grupo {
+    display: block;
+  }
+  .banner__servicos-ponto--entre-grupos {
+    display: none;
+  }
+  /* no celular a frase não cabe numa linha: o recado vira um parágrafo corrido */
+  .banner__recado {
+    max-width: 34em;
+    text-wrap: pretty;
+  }
+  .banner__recado span {
+    display: inline;
+  }
+  .banner__acoes {
+    align-self: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .banner__acoes .botao {
+    width: 100%;
+  }
+  .catalogo__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 3px;
+    margin-inline: -12px;
+    padding: 16px 12px;
+  }
+  .catalogo__item + .catalogo__item::before {
+    left: 12px;
+    right: 12px;
+  }
+  .catalogo__nome,
+  .catalogo__descricao {
+    grid-column: 1;
+  }
+  .catalogo__acao {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .catalogo__nome {
+    font-size: 17px;
+  }
+  .catalogo__descricao {
+    font-size: 14px;
+  }
+  .valores .botao {
+    width: 100%;
+  }
+  .instagram__cabecalho {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .instagram__cabecalho .botao {
+    width: 100%;
+  }
+  .faixa-fotos {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .faixa-fotos__item {
+    flex: none;
+    width: calc(72vw * var(--proporcao, 0.8));
+    scroll-snap-align: start;
+  }
+  .instagram__destaques {
+    gap: 8px 18px;
+  }
+  .antes-depois__cabecalho {
+    display: block;
+  }
+  .antes-depois__introducao {
+    margin-top: 10px;
+  }
+  .antes-depois__lista {
+    gap: 40px;
+    margin-top: 22px;
+  }
+  .antes-depois__nome {
+    font-size: 19px;
+  }
+  /* legenda numa coluna só: nome, texto e o link por último */
+  .antes-depois__legenda {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .antes-depois__observacao {
+    grid-row: 2;
+  }
+  .antes-depois__link {
+    grid-row: 3;
+    justify-self: start;
+    margin-top: 6px;
+  }
+  .faixa-fotos__etiqueta {
+    left: 12px;
+    bottom: 12px;
+    gap: 8px;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+  }
+  .faixa-fotos__etiqueta::before {
+    width: 14px;
+  }
+  /* no celular as fotos vêm logo depois do @; a ficha do perfil fecha a seção */
+  .instagram__corpo {
+    display: flex;
+    flex-direction: column;
+  }
+  .instagram__corpo > .faixa-fotos {
+    width: 100%;
+  }
+  .perfil {
+    order: 1;
+    margin-top: 64px;
+  }
+  .perfil__linha {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+    padding: 20px 0;
+  }
+  .quem-atende {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .quem-atende > li + li {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--linha-escura);
+  }
+  .instagram__destaques a {
+    font-size: 16px;
+  }
+  /* o @ inteiro numa linha, ao lado do logo, em qualquer celular */
+  .instagram__avatar {
+    width: 52px;
+    height: 52px;
+  }
+  .instagram__usuario {
+    font-size: 7vw;
+    white-space: nowrap;
+  }
+  /* Onde fica: botão na largura toda; fachada e mapa empilhados; as informações viram linhas */
+  .onde-fica__acoes {
+    align-items: stretch;
+  }
+  .onde-fica__avaliacao {
+    align-self: flex-start;
+  }
+  .onde-fica__midia {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* mais alto que largo: o cartão do Google (nome, nota, "Abrir no Maps") ocupa o alto do mapa, e o
+     alfinete, no centro, precisa ficar visível embaixo dele */
+  .mapa {
+    min-height: 0;
+    height: clamp(340px, 112vw, 480px);
+  }
+  .informacoes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: 0;
+  }
+  .informacoes > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .informacoes dd {
+    margin: 0;
+  }
+  .destaques {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* rodapé no celular: logo em cima da frase;
+     endereço e contato ocupam a linha toda, horários e atalhos dividem a última */
+  .rodape__topo {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 20px;
+  }
+  .rodape__selo {
+    width: 72px;
+    height: 72px;
+  }
+  .rodape__colunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+  .rodape__coluna--endereco,
+  .rodape__coluna--contato {
+    grid-column: 1 / -1;
+  }
+
+  .barra-celular {
+    display: flex;
+    gap: 8px;
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--carvao);
+    border-top: 1px solid var(--linha-escura);
+    transition: transform 0.3s var(--suavizacao);
+  }
+  .barra-celular.estado-oculto {
+    transform: translateY(110%);
+  }
+  .barra-celular .botao {
+    min-height: 52px;
+  }
+  .barra-celular .botao--vermelho {
+    flex: 1;
+  }
+  .barra-celular .botao--contorno {
+    width: 52px;
+    padding: 0;
+  }
+
+  .gaveta {
+    width: 100%;
+    animation-name: gaveta-subir;
+  }
+  .gaveta__cabecalho {
+    padding: 8px 20px 0;
+  }
+  .gaveta__corpo {
+    padding: 22px 20px 28px;
+  }
+  .gaveta__rodape {
+    padding-inline: 20px;
+  }
+  .gaveta__rodape .botao {
+    min-width: 136px;
+  }
+}
+/* celular estreito: o endereço um pouco menor, para caber numa linha */
+@media (max-width: 400px) {
+  /* destaques: um pouco menores nas telas estreitas, para nenhum ficar sozinho na linha */
+  .instagram__destaques {
+    gap: 8px 15px;
+  }
+  .instagram__destaques a {
+    font-size: 15px;
+  }
+  .banner__chapeu {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+  /* a linha do salão (quatro serviços) inteira numa linha só */
+  .banner__servicos {
+    font-size: 11px;
+    font-stretch: 90%;
+    letter-spacing: 0.15em;
+  }
+  .banner__servicos-ponto {
+    width: 4px;
+    height: 4px;
+    margin-inline: 0.5em 0.65em;
+  }
+}
+@media (max-width: 340px) {
+  .instagram__destaques {
+    column-gap: 14px;
+  }
+  .instagram__destaques a {
+    font-size: 14px;
+  }
+}

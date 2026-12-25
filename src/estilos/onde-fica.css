@@ -1,0 +1,169 @@
+/* ---------- onde fica ---------- */
+
+/* topo: o endereço é o título; à direita, a rota e a nota no Google */
+.onde-fica__cabecalho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 28px 48px;
+}
+.onde-fica__complemento {
+  margin: 14px 0 0;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.4;
+  color: var(--tinta);
+}
+.onde-fica__cidade {
+  margin: 6px 0 0;
+  text-wrap: balance;
+  font-family: var(--condensada);
+  font-stretch: 85%;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--apagado);
+}
+/* cada pedaço (bairro, cidade, CEP) inteiro: a linha só quebra entre eles */
+.onde-fica__cidade span {
+  white-space: nowrap;
+}
+.onde-fica__acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+.onde-fica__avaliacao {
+  font-size: 14.5px;
+  color: var(--tinta-suave);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.onde-fica__avaliacao strong {
+  font-weight: 700;
+  color: var(--tinta);
+}
+.onde-fica__avaliacao:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--vermelho);
+}
+.onde-fica__estrela {
+  margin-right: 6px;
+  color: var(--vermelho);
+}
+
+/* a fachada (o que procurar) ao lado do mapa (onde fica): sem moldura, só a junta de 4px
+   que as fotos do site usam. A altura da linha vem da foto; o mapa acompanha. */
+.onde-fica__midia {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4px;
+  margin-top: clamp(36px, 4vw, 52px);
+}
+.fachada {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 720 / 666;
+  overflow: hidden;
+  background: var(--papel-2);
+}
+.fachada img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fachada::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 66%, rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+.fachada__etiqueta {
+  position: absolute;
+  z-index: 1;
+  left: clamp(16px, 2vw, 24px);
+  bottom: clamp(14px, 1.8vw, 22px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.fachada__etiqueta::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--vermelho);
+}
+.mapa {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  background: var(--papel-2);
+}
+.mapa iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(1) contrast(0.95);
+}
+
+/* o que ajuda na chegada, em colunas, com rótulo em cima */
+.informacoes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px clamp(24px, 3vw, 40px);
+  margin: clamp(28px, 3vw, 40px) 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--linha-forte);
+}
+.informacoes dt {
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--apagado);
+}
+.informacoes dd {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tinta);
+  text-wrap: pretty;
+}
+.informacoes a {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--linha-forte);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.18s;
+}
+.informacoes a:hover {
+  text-decoration-color: var(--vermelho);
+}
+.horarios {
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-suave);
+}
+.horarios td {
+  padding: 2px 18px 2px 0;
+}
+.horarios tr.estado-hoje td {
+  color: var(--tinta);
+  font-weight: 600;
+}

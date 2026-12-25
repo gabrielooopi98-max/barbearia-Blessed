@@ -1,0 +1,157 @@
+/* ==========================================================
+   Blessed Salão e Barbearia — identidade visual
+   Cores: preto, branco e o vermelho do logo. Nada de marrom nem de tons quentes.
+   Letreiro: Archivo Black. Texto e etiquetas: Archivo (largura variável).
+   Pincelada (Kaushan Script) só no carimbo do agendamento.
+   ========================================================== */
+
+:root {
+  /* pretos */
+  --preto: #0b0b0b; /* banner e metade da barbearia */
+  --carvao: #141414; /* faixas escuras e rodapé */
+  --grafite: #1e1e1e;
+  --grafite-2: #2a2a2a;
+  --grafite-3: #3d3d3d;
+  --contorno: #0a0a0a;
+  /* do logo */
+  --vermelho: #e0262d;
+  --vermelho-2: #b51b21;
+  /* brancos sobre o escuro */
+  --branco-gelo: #f5f5f5;
+  --sobre-escuro: #f0f0f0;
+  --sobre-escuro-2: #a6a6a6;
+  --linha-escura: rgba(255, 255, 255, 0.12);
+  --linha-escura-2: rgba(255, 255, 255, 0.28);
+
+  /* superfícies claras e texto */
+  --papel: #f3f3f3;
+  --papel-2: #e8e8e8;
+  --papel-3: #d6d6d6;
+  --papel-claro: #ffffff;
+  --tinta: #111111;
+  --tinta-suave: #444444;
+  --apagado: #6b6b6b;
+  --linha: rgba(0, 0, 0, 0.12);
+  --linha-forte: rgba(0, 0, 0, 0.26);
+  --sucesso: #2c7a45;
+  --sucesso-suave: #dcebdf;
+  --destaque: var(--vermelho);
+
+  --letreiro: 'Archivo Black', 'Arial Black', sans-serif;
+  --manuscrita: 'Kaushan Script', 'Brush Script MT', cursive;
+  --sem-serifa: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --condensada: 'Archivo', 'Arial Narrow', sans-serif; /* usado com font-stretch */
+  --placa: 'Archivo', 'Arial Black', sans-serif; /* letreiro das placas do banner: usado em itálico, peso 900 */
+
+  --largura-conteudo: 1240px;
+  --margem-lateral: clamp(20px, 4vw, 44px);
+  --raio: 3px;
+  --raio-grande: 6px;
+  --suavizacao: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --altura-cabecalho: 80px;
+
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--altura-cabecalho) + 8px);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--carvao);
+  color: var(--sobre-escuro);
+  font-family: var(--sem-serifa);
+  font-size: 16.5px;
+  line-height: 1.55;
+  font-synthesis: none; /* Archivo Black e Kaushan têm um peso só: nada de negrito falso */
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body.estado-travado {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 2px solid var(--vermelho);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--vermelho);
+  color: #fff;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.pular-para-conteudo {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--vermelho);
+  color: #fff;
+  padding: 10px 14px;
+  text-decoration: none;
+}
+.pular-para-conteudo:focus {
+  top: 12px;
+}
+.ilustracao-definicoes {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.ilustracao {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.conteiner {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+  padding-inline: var(--margem-lateral);
+}
+.numeros-tabulares {
+  font-variant-numeric: tabular-nums;
+}

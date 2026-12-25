@@ -1,0 +1,186 @@
+/* ---------- serviços ----------
+   Como a tabela de serviços de uma barbearia: à esquerda o título e os valores
+   (parados enquanto a lista rola); à direita cada área com seus serviços em linhas.
+   A linha inteira leva ao agendamento daquele serviço. (.opcao é do agendamento) */
+
+/* Fundo da casa (imagem enviada pelo cliente): poste à esquerda, tesoura e máquina à direita.
+   Vem em duas metades com transparência, cada uma presa à sua borda, para servir em qualquer
+   largura. No computador é uma moldura do tamanho da tela, parada enquanto a lista rola, e o
+   conteúdo abre espaço para o poste e a máquina; nessa versão os traços finos que entravam na
+   área do texto foram tirados e os cinzas clareiam rumo ao meio. (Celular: ver responsivo.css) */
+.servicos {
+  --altura-moldura: calc(100svh - var(--altura-cabecalho));
+  --altura-arte: min(var(--altura-moldura), 56.25vw); /* 56.25vw: a proporção da imagem, 941 / 1672 */
+  padding-block: 0; /* o respiro passa para a grade, para a moldura ir de ponta a ponta */
+  background: var(--papel-claro);
+}
+.servicos__fundo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.servicos__fundo::before {
+  content: '';
+  position: sticky;
+  top: var(--altura-cabecalho);
+  display: block;
+  height: var(--altura-moldura);
+  background:
+    url('/fundos/servicos-moldura-esquerda.webp') left top / auto var(--altura-arte) no-repeat,
+    url('/fundos/servicos-moldura-direita.webp') right bottom / auto var(--altura-arte) no-repeat;
+}
+
+.servicos__grade {
+  position: relative; /* por cima do fundo */
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 104px);
+  align-items: start;
+  padding-block: clamp(72px, 9vw, 120px);
+  /* longe do poste (17% da altura da arte) e da máquina (22,5%), contando a margem que já sobra fora do contêiner */
+  padding-left: max(var(--margem-lateral), calc(var(--altura-arte) * 0.17 + 24px - max(0px, (100% - var(--largura-conteudo)) / 2)));
+  padding-right: max(var(--margem-lateral), calc(var(--altura-arte) * 0.225 + 24px - max(0px, (100% - var(--largura-conteudo)) / 2)));
+}
+.servicos__lateral {
+  position: sticky;
+  top: calc(var(--altura-cabecalho) + 40px);
+}
+.servicos__nota {
+  margin: 20px 0 0;
+  max-width: 30em;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--tinta-suave);
+}
+.servicos__nota a {
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration-color: var(--vermelho);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.valores {
+  max-width: 28em;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 24px;
+  border-top: 1px solid var(--linha-forte);
+}
+.valores__titulo {
+  margin: 0;
+  font-family: var(--condensada);
+  font-stretch: 72%;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.valores__texto {
+  margin: 10px 0 20px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--tinta-suave);
+}
+
+.catalogo {
+  display: grid;
+  gap: clamp(48px, 5vw, 72px);
+}
+.catalogo__cabecalho {
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--tinta);
+}
+.catalogo__titulo {
+  margin: 0;
+  font-family: var(--condensada);
+  font-stretch: 72%;
+  font-weight: 800;
+  font-size: clamp(2rem, 2.8vw, 2.6rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.catalogo__resumo {
+  margin: 10px 0 0;
+  max-width: 40em;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--tinta-suave); /* não o --apagado: estas linhas cruzam as listras cinzas da moldura */
+}
+.catalogo__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.catalogo__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+  margin-inline: -14px;
+  padding: 18px 14px;
+  transition: background-color 0.18s;
+}
+/* fio entre as linhas, alinhado com o texto */
+.catalogo__item + .catalogo__item::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 0;
+  height: 1px;
+  background: var(--linha);
+}
+.catalogo__item:hover {
+  background: var(--papel);
+}
+.catalogo__nome {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.catalogo__descricao {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--tinta-suave); /* idem: legível por cima do cinza do fundo */
+}
+.catalogo__acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.18s;
+}
+/* a linha toda é o alvo do toque */
+.catalogo__acao::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.catalogo__acao svg {
+  color: var(--vermelho);
+  transition: transform 0.18s var(--suavizacao);
+}
+.catalogo__item:hover .catalogo__acao {
+  color: var(--vermelho);
+}
+.catalogo__item:hover .catalogo__acao svg {
+  transform: translateX(4px);
+}
+.catalogo__item:has(.catalogo__acao:focus-visible) {
+  outline: 2px solid var(--vermelho);
+  outline-offset: -2px;
+}
+.catalogo__acao:focus-visible {
+  outline: none;
+}

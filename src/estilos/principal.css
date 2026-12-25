@@ -1,0 +1,17 @@
+/* Estilos do site, na ordem da cascata: cada arquivo é uma parte da página.
+   A ordem importa — o responsivo vem depois das seções para poder sobrescrevê-las. */
+@import './base.css';
+@import './tipografia.css';
+@import './botoes.css';
+@import './cabecalho.css';
+@import './banner.css';
+@import './secoes.css';
+@import './servicos.css';
+@import './instagram.css';
+@import './onde-fica.css';
+@import './rodape.css';
+@import './paineis-e-formularios.css';
+@import './agendamento.css';
+@import './animacoes.css';
+@import './responsivo.css';
+@import './painel-equipe.css';

@@ -1,0 +1,31 @@
+/* ---------- tipografia ---------- */
+
+.chapeu {
+  font-family: var(--condensada);
+  font-stretch: 80%;
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vermelho);
+  margin: 0 0 14px;
+}
+.secao--clara .chapeu {
+  color: var(--vermelho-2);
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--condensada);
+  font-stretch: 72%;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 4.8vw, 4rem);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  color: var(--branco-gelo);
+  text-wrap: balance;
+}
+.secao--clara .titulo {
+  color: var(--tinta);
+}

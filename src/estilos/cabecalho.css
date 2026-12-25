@@ -1,0 +1,259 @@
+/* ---------- cabeçalho ---------- */
+
+.situacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.situacao__ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8a8a8a;
+}
+.situacao--aberta .situacao__ponto {
+  background: #6bd38a;
+}
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--papel-claro);
+  color: var(--tinta);
+  border-bottom: 1px solid var(--linha);
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+/* ao rolar, vira vidro fosco por cima do conteúdo */
+.cabecalho.estado-rolado {
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: saturate(1.2) blur(12px);
+  backdrop-filter: saturate(1.2) blur(12px);
+  box-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.5);
+}
+.cabecalho__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--altura-cabecalho);
+}
+
+/* logo redondo + o "Blessed" do próprio logo */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  text-decoration: none;
+  border-radius: 10px;
+}
+.marca__logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    0 6px 14px -6px rgba(0, 0, 0, 0.5);
+}
+.marca__nome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.marca__palavra {
+  display: block;
+  height: 28px;
+  width: auto;
+  aspect-ratio: 102.9 / 31.8;
+  color: var(--grafite);
+}
+.marca__subtitulo {
+  font-family: var(--condensada);
+  font-stretch: 85%;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--apagado);
+}
+
+.navegacao {
+  display: flex;
+  gap: clamp(22px, 2.5vw, 36px);
+}
+.navegacao a {
+  position: relative;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--tinta-suave);
+  padding: 8px 0;
+  transition: color 0.18s;
+}
+/* sublinhado vermelho que abre do centro */
+.navegacao a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 2px;
+  background: var(--vermelho);
+  transform: scaleX(0);
+  transition: transform 0.22s var(--suavizacao);
+}
+.navegacao a:hover {
+  color: var(--tinta);
+}
+.navegacao a:hover::after {
+  transform: scaleX(1);
+}
+
+.cabecalho__acoes {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cabecalho__instagram,
+.cabecalho__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--tinta-suave);
+  transition: color 0.18s;
+}
+.cabecalho__icone {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--linha-forte);
+  transition:
+    border-color 0.18s,
+    background-color 0.18s;
+}
+.cabecalho__instagram:hover,
+.cabecalho__whatsapp:hover {
+  color: var(--tinta);
+}
+.cabecalho__instagram:hover .cabecalho__icone,
+.cabecalho__whatsapp:hover .cabecalho__icone {
+  border-color: var(--tinta);
+  background: rgba(0, 0, 0, 0.05);
+}
+.cabecalho__situacao {
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--apagado);
+}
+.cabecalho .botao {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14.5px;
+}
+.link-meus-horarios {
+  font-size: 14.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  white-space: nowrap;
+  color: var(--tinta);
+}
+.link-meus-horarios__contagem {
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--vermelho);
+  color: #fff;
+  font-size: 12px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 6px;
+}
+.botao-menu {
+  display: none;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  margin-right: -10px;
+  color: var(--tinta);
+}
+
+.menu-celular {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--carvao);
+  color: var(--sobre-escuro);
+  display: flex;
+  flex-direction: column;
+  padding: 14px var(--margem-lateral) calc(24px + env(safe-area-inset-bottom));
+  animation: aparecer 0.2s var(--suavizacao);
+}
+.menu-celular__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 6px;
+}
+.menu-celular__logo {
+  border-radius: 50%;
+}
+.menu-celular nav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 28px;
+  border-top: 2px solid var(--sobre-escuro);
+}
+.menu-celular nav a {
+  font-family: var(--condensada);
+  font-stretch: 72%;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 38px;
+  line-height: 1;
+  padding: 20px 0;
+  text-decoration: none;
+  border-bottom: 1px solid var(--linha-escura);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.menu-celular nav a svg {
+  color: var(--vermelho);
+}
+.menu-celular__contato {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 26px;
+  font-size: 15px;
+  color: var(--sobre-escuro-2);
+}
+.menu-celular__contato a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+.menu-celular__rodape {
+  margin-top: auto;
+  display: grid;
+  gap: 12px;
+}
