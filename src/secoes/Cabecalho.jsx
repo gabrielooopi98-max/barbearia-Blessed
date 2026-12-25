@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { salao } from '../../negocio/salao.js'
-import { LINK_INSTAGRAM, LINK_MAPA, linkWhatsApp } from '../integracoes/links.js'
+import { LINK_INSTAGRAM, LINK_MAPA, arquivoPublico, linkWhatsApp } from '../integracoes/links.js'
 import { situacaoDeFuncionamento } from '../formatacao/horarios.js'
 import { useTravarRolagem, usePrenderFoco } from '../hooks/modal.js'
 import { useAgoraNoSalao } from '../hooks/useAgoraNoSalao.js'
@@ -44,7 +44,7 @@ export function Cabecalho() {
     <header className={`cabecalho${rolou ? ' estado-rolado' : ''}`}>
       <div className="conteiner cabecalho__interno">
         <a className="marca" href="#inicio" aria-label={`${salao.nomeCompleto}, início`}>
-          <img className="marca__logo" src="/logo-blessed.png" alt="" width="54" height="54" />
+          <img className="marca__logo" src={arquivoPublico('logo-blessed.png')} alt="" width="54" height="54" />
           <span className="marca__nome" aria-hidden="true">
             <NomeDaMarca className="marca__palavra" />
             <span className="marca__subtitulo">
@@ -92,7 +92,7 @@ function MenuCelular({ aoFechar }) {
   return (
     <div className="menu-celular" role="dialog" aria-modal="true" aria-label="Menu" ref={ref}>
       <div className="menu-celular__topo">
-        <img src="/logo-blessed.png" alt={salao.nomeCompleto} width="56" height="56" className="menu-celular__logo" />
+        <img src={arquivoPublico('logo-blessed.png')} alt={salao.nomeCompleto} width="56" height="56" className="menu-celular__logo" />
         <button className="botao-icone botao-icone--escuro" onClick={aoFechar} aria-label="Fechar menu">
           <Icone nome="fechar" tamanho={26} />
         </button>

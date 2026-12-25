@@ -13,12 +13,18 @@ npm run dev        # http://localhost:5173
 
 ## Publicar
 
+**GitHub Pages (automático).** A cada envio para a `main`, o GitHub monta o site e publica em https://gabrielooopi98-max.github.io/barbearia-Blessed/ (arquivo `.github/workflows/publicar-site.yml`). No repositório, **Settings → Pages → Source** precisa estar em **"GitHub Actions"**. O andamento aparece na aba **Actions**, onde também dá para publicar de novo à mão (**Publicar site → Run workflow**).
+
+O site fica em `/barbearia-Blessed/`, e não na raiz do endereço. Por isso, nos arquivos JavaScript, imagens da pasta `public/` passam por `arquivoPublico()` (`src/integracoes/links.js`); no HTML e no CSS o Vite ajusta sozinho.
+
+**Outra hospedagem.** Para conferir ou publicar em qualquer hospedagem de site estático (Netlify, Vercel, Cloudflare Pages, hospedagem comum):
+
 ```bash
-npm run build      # gera a pasta dist/
+npm run build      # gera a pasta dist/, para a raiz do domínio
 npm run preview    # confere a versão final em http://localhost:4173
 ```
 
-A pasta `dist/` pode ir para qualquer hospedagem de site estático (Netlify, Vercel, Cloudflare Pages, GitHub Pages, hospedagem comum).
+Para montar para um subcaminho, defina `CAMINHO_BASE` (por exemplo `/barbearia-Blessed/`) antes do `npm run build`.
 
 ## Como funciona o agendamento
 

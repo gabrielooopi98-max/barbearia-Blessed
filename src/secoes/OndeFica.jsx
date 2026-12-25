@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import { fotoFachada, avaliacoesGoogle, horarios, salao, diaDaSemana } from '../../negocio/salao.js'
-import { LINK_ROTA, LINK_MAPA, linkWhatsApp } from '../integracoes/links.js'
+import { LINK_ROTA, LINK_MAPA, arquivoPublico, linkWhatsApp } from '../integracoes/links.js'
 import { situacaoDeFuncionamento, rotuloHora } from '../formatacao/horarios.js'
 import { useAgoraNoSalao } from '../hooks/useAgoraNoSalao.js'
 import { Icone } from '../componentes/Icone.jsx'
@@ -55,7 +55,7 @@ export function OndeFica() {
         <div className="onde-fica__midia">
           {fotoFachada && (
             <figure className="fachada">
-              <img src={fotoFachada.src} alt={fotoFachada.alt} width={fotoFachada.largura} height={fotoFachada.altura} loading="lazy" />
+              <img src={arquivoPublico(fotoFachada.src)} alt={fotoFachada.alt} width={fotoFachada.largura} height={fotoFachada.altura} loading="lazy" />
               <figcaption className="fachada__etiqueta">É aqui</figcaption>
             </figure>
           )}

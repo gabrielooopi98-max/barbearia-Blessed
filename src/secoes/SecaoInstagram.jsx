@@ -1,5 +1,5 @@
 import { quemAtende, galeria, salao, antesEDepois } from '../../negocio/salao.js'
-import { LINK_INSTAGRAM } from '../integracoes/links.js'
+import { LINK_INSTAGRAM, arquivoPublico } from '../integracoes/links.js'
 import { Icone } from '../componentes/Icone.jsx'
 import { Ilustracao } from '../componentes/Ilustracao.jsx'
 import { SeloDaMarca } from '../componentes/Marca.jsx'
@@ -84,7 +84,7 @@ export function SecaoInstagram() {
           <div className="faixa-fotos">
             {galeria.map((foto) => (
               <a key={foto.src} className="faixa-fotos__item" href={LINK_INSTAGRAM} target="_blank" rel="noopener noreferrer" style={{ '--proporcao': foto.largura / foto.altura }}>
-                <img src={foto.src} alt={foto.alt} width={foto.largura} height={foto.altura} loading="lazy" />
+                <img src={arquivoPublico(foto.src)} alt={foto.alt} width={foto.largura} height={foto.altura} loading="lazy" />
                 {foto.rotulo && <span className="faixa-fotos__etiqueta">{foto.rotulo}</span>}
                 <span className="visualmente-oculto"> (abre o Instagram)</span>
               </a>
@@ -107,7 +107,7 @@ export function SecaoInstagram() {
                       ['Depois', trabalho.depois],
                     ].map(([rotulo, imagem]) => (
                       <div key={rotulo} className="antes-depois__foto">
-                        <img src={imagem.src} alt={imagem.alt} width={imagem.largura} height={imagem.altura} loading="lazy" />
+                        <img src={arquivoPublico(imagem.src)} alt={imagem.alt} width={imagem.largura} height={imagem.altura} loading="lazy" />
                         <span className={`antes-depois__etiqueta${rotulo === 'Depois' ? ' antes-depois__etiqueta--depois' : ''}`} aria-hidden="true">
                           {rotulo}
                         </span>

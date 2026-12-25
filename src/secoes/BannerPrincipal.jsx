@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import { salao, servicos } from '../../negocio/salao.js'
-import { linkWhatsApp } from '../integracoes/links.js'
+import { arquivoPublico, linkWhatsApp } from '../integracoes/links.js'
 import { useAgendamento } from '../agendamento/contextoAgendamento.js'
 import { Icone } from '../componentes/Icone.jsx'
 import { SeloDaMarca } from '../componentes/Marca.jsx'
@@ -38,7 +38,7 @@ export function BannerPrincipal() {
       <div className="banner__grade">
         {FOTOS_BANNER.map((foto, i) => (
           <figure key={foto.lado} className={`banner__midia banner__midia--${foto.lado}`}>
-            <img className="banner__imagem" src={foto.src} alt={foto.alt} width={foto.largura} height={foto.altura} fetchPriority={i === 0 ? 'high' : undefined} />
+            <img className="banner__imagem" src={arquivoPublico(foto.src)} alt={foto.alt} width={foto.largura} height={foto.altura} fetchPriority={i === 0 ? 'high' : undefined} />
           </figure>
         ))}
 
