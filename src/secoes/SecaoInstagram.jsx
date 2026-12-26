@@ -28,7 +28,7 @@ export function SecaoInstagram() {
       {/* só fundo: câmera do Instagram, corações e listras (public/fundos), nos espaços livres */}
       <div className="instagram__fundo" aria-hidden="true" />
       <div className="instagram__corpo">
-        <div className="conteiner instagram__cabecalho">
+        <div className="conteiner instagram__cabecalho" data-revelar>
           <div className="instagram__identificacao">
             <p className="chapeu">Instagram</p>
             <a className="instagram__perfil" href={LINK_INSTAGRAM} target="_blank" rel="noopener noreferrer">
@@ -43,7 +43,7 @@ export function SecaoInstagram() {
         </div>
 
         {(quemAtende.length > 0 || temFotos) && (
-          <dl className="conteiner perfil">
+          <dl className="conteiner perfil" data-revelar>
             {quemAtende.length > 0 && (
               <div className="perfil__linha">
                 <dt className="perfil__rotulo">Quem atende</dt>
@@ -81,7 +81,7 @@ export function SecaoInstagram() {
         )}
 
         {temFotos && (
-          <div className="faixa-fotos">
+          <div className="faixa-fotos" data-revelar>
             {galeria.map((foto) => (
               <a key={foto.src} className="faixa-fotos__item" href={LINK_INSTAGRAM} target="_blank" rel="noopener noreferrer" style={{ '--proporcao': foto.largura / foto.altura }}>
                 <img src={arquivoPublico(foto.src)} alt={foto.alt} width={foto.largura} height={foto.altura} loading="lazy" />
@@ -94,13 +94,13 @@ export function SecaoInstagram() {
 
         {antesEDepois.length > 0 && (
           <div className="conteiner antes-depois">
-            <div className="antes-depois__cabecalho">
+            <div className="antes-depois__cabecalho" data-revelar>
               <h3 className="antes-depois__titulo">Antes e depois</h3>
               <p className="antes-depois__introducao">Dois trabalhos de coloração da Camilla, como saíram no perfil.</p>
             </div>
             <div className="antes-depois__lista">
               {antesEDepois.map((trabalho) => (
-                <figure key={trabalho.titulo} className="antes-depois__item">
+                <figure key={trabalho.titulo} className="antes-depois__item" data-revelar>
                   <div className="antes-depois__par">
                     {[
                       ['Antes', trabalho.antes],

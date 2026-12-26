@@ -88,15 +88,18 @@
    1. Em cima, a foto da barbearia inteira (quadrada, sem corte), com o endereço no alto.
    2. No meio, a placa: BARBEARIA, o selo e SALÃO, empilhados e centrados na emenda das fotos. O selo
       faz o papel do "+" e o fio vermelho da emenda passa por trás dele; BARBEARIA fica sobre a capa
-      do cliente, não sobre o rosto. Embaixo do SALÃO, os serviços.
+      do cliente, não sobre o rosto. Cada placa leva embaixo os serviços do seu lado.
    3. Embaixo, sobre a foto do salão escurecida, o recado e os botões.
-   O espaço entre as palavras e o selo é sempre 16px; as medidas saem das variáveis abaixo. */
+   O espaço até o selo é sempre 16px (da linha de serviços da barbearia, em cima; da placa do SALÃO,
+   embaixo); as medidas saem das variáveis abaixo. */
 @media (max-width: 640px) {
   .banner__grade {
     --altura-foto: min(100cqw, 460px);
     --tamanho-selo: clamp(100px, 29cqw, 148px);
     --tamanho-titulo-celular: clamp(2.6rem, 14.5cqw, 4.6rem);
     --folga-selo: 16px;
+    --linha-servicos: 20px;
+    --folga-servicos: 10px; /* da placa até a linha de serviços dela */
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: var(--altura-foto) auto;
   }
@@ -111,9 +114,11 @@
     border-top: 2px solid var(--vermelho);
   }
   /* as duas escurecem junto da emenda (onde fica a placa) no mesmo tom, então a passagem é contínua;
-     a de cima também no alto, onde fica o endereço; a de baixo fica atrás do recado e dos botões */
+     a de cima também no alto, onde fica o endereço; a de baixo fica atrás do recado e dos botões.
+     Na de cima o escuro já está firme a 70% da altura: dali para baixo ficam a placa da BARBEARIA e a
+     linha CORTE • BARBA, sobre a capa clara do cliente (o rosto fica acima, na parte clara) */
   .banner__midia--esquerda::after {
-    background: linear-gradient(180deg, rgba(11, 11, 11, 0.8), rgba(11, 11, 11, 0.64) 12%, rgba(11, 11, 11, 0.14) 27%, rgba(11, 11, 11, 0.14) 48%, rgba(11, 11, 11, 0.68));
+    background: linear-gradient(180deg, rgba(11, 11, 11, 0.8), rgba(11, 11, 11, 0.64) 12%, rgba(11, 11, 11, 0.14) 27%, rgba(11, 11, 11, 0.14) 50%, rgba(11, 11, 11, 0.66) 70%, rgba(11, 11, 11, 0.68));
   }
   .banner__midia--direita::after {
     background: linear-gradient(180deg, rgba(11, 11, 11, 0.68), rgba(11, 11, 11, 0.58) 16%, rgba(11, 11, 11, 0.74) 40%, rgba(11, 11, 11, 0.82));
@@ -152,13 +157,14 @@
   .banner__chapeu::after {
     display: none;
   }
-  /* 2. a placa, centrada na emenda: a placa da BARBEARIA termina 16px acima do selo, a do SALÃO começa 16px abaixo */
+  /* 2. a placa, centrada na emenda: os serviços da barbearia terminam 16px acima do selo (com a placa
+     da BARBEARIA logo em cima deles) e a placa do SALÃO começa 16px abaixo */
   .banner__titulo {
     display: flex;
     flex-direction: column;
     align-items: center;
-    row-gap: calc(var(--tamanho-selo) + 2 * var(--folga-selo));
-    margin-top: calc(var(--altura-foto) + 1px - var(--tamanho-selo) / 2 - var(--folga-selo) - var(--escala-placa) * (var(--tamanho-titulo-celular) + var(--placa-topo) + var(--placa-base)));
+    row-gap: calc(var(--tamanho-selo) + 2 * var(--folga-selo) + var(--linha-servicos) + var(--folga-servicos));
+    margin-top: calc(var(--altura-foto) + 1px - var(--tamanho-selo) / 2 - var(--folga-selo) - var(--linha-servicos) - var(--folga-servicos) - var(--escala-placa) * (var(--tamanho-titulo-celular) + var(--placa-topo) + var(--placa-base)));
     font-size: var(--tamanho-titulo-celular);
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
   }
@@ -178,10 +184,19 @@
     margin: 0;
   }
   .banner__servicos {
-    margin-top: 16px;
+    --espaco-letras-servicos: 0.22em;
+    margin: var(--folga-servicos) calc(-1 * var(--espaco-letras-servicos)) 0 0; /* tira o espaço depois da última letra */
     font-size: 12px;
-    letter-spacing: 0.22em;
-    line-height: 1.7;
+    letter-spacing: var(--espaco-letras-servicos);
+    line-height: var(--linha-servicos);
+  }
+  /* a linha da barbearia sobe para baixo da placa da BARBEARIA (no código continua depois do título,
+     então o leitor de tela ouve "Barbearia + Salão" e depois os serviços) */
+  .banner__servicos-grupo--barbearia {
+    position: absolute;
+    top: calc(var(--altura-foto) + 1px - var(--tamanho-selo) / 2 - var(--folga-selo) - var(--linha-servicos));
+    left: var(--margem-lateral);
+    right: calc(var(--margem-lateral) - var(--espaco-letras-servicos));
   }
   .banner__servicos-ponto {
     margin-inline: 0.58em 0.8em;
@@ -609,9 +624,9 @@
   }
   /* a linha do salão (quatro serviços) inteira numa linha só */
   .banner__servicos {
+    --espaco-letras-servicos: 0.15em;
     font-size: 11px;
     font-stretch: 90%;
-    letter-spacing: 0.15em;
   }
   .banner__servicos-ponto {
     width: 4px;

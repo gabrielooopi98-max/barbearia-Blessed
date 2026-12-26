@@ -12,11 +12,12 @@ const FOTOS_BANNER = [
 ]
 
 /* o que cada lado da casa faz, na linha embaixo das placas (sai da lista de serviços): primeiro a
-   barbearia, depois o salão. No celular cada lado vai numa linha. */
+   barbearia, depois o salão. No celular cada lado fica embaixo da sua placa. */
+const nomesDosServicos = (areas) => servicos.filter((servico) => areas.includes(servico.area) && !servico.sobConsulta).map((servico) => servico.nome)
 const GRUPOS_DE_SERVICOS = [
-  servicos.filter((servico) => servico.area === 'barbearia' && !servico.sobConsulta).map((servico) => servico.nome),
-  servicos.filter((servico) => (servico.area === 'salao' || servico.area === 'unhas') && !servico.sobConsulta).map((servico) => servico.nome),
-].filter((grupo) => grupo.length > 0)
+  { lado: 'barbearia', nomes: nomesDosServicos(['barbearia']) },
+  { lado: 'salao', nomes: nomesDosServicos(['salao', 'unhas']) },
+].filter((grupo) => grupo.nomes.length > 0)
 
 /* o ponto vermelho entre os serviços é desenho; o leitor de tela ouve uma vírgula (ou ponto e vírgula entre os lados) */
 function PontoDeServico({ entreGrupos = false }) {
@@ -60,10 +61,10 @@ export function BannerPrincipal() {
           </h1>
           <p className="banner__servicos">
             {GRUPOS_DE_SERVICOS.map((grupo, i) => (
-              <Fragment key={grupo[0]}>
+              <Fragment key={grupo.lado}>
                 {i > 0 && <PontoDeServico entreGrupos />}
-                <span className="banner__servicos-grupo">
-                  {grupo.map((nome, j) => (
+                <span className={`banner__servicos-grupo banner__servicos-grupo--${grupo.lado}`}>
+                  {grupo.nomes.map((nome, j) => (
                     <Fragment key={nome}>
                       {j > 0 && <PontoDeServico />}
                       {nome}

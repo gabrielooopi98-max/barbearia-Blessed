@@ -40,7 +40,7 @@ export function Servicos() {
       <div className="servicos__fundo" aria-hidden="true" />
       <div className="conteiner servicos__grade">
         <div className="servicos__lateral">
-          <div className="servicos__cabecalho">
+          <div className="servicos__cabecalho" data-revelar>
             <p className="chapeu">Serviços</p>
             <Titulo>Para todos os estilos. Um só lugar.</Titulo>
             <p className="servicos__nota">
@@ -51,7 +51,7 @@ export function Servicos() {
               .
             </p>
           </div>
-          <div className="valores">
+          <div className="valores" data-revelar>
             <h3 className="valores__titulo">Valores</h3>
             <p className="valores__texto">Os valores e os detalhes de cada serviço a gente passa pelo WhatsApp, sem compromisso.</p>
             <a className="botao" href={linkWhatsApp('Olá! Gostaria de saber os valores dos serviços.')} target="_blank" rel="noopener noreferrer">
@@ -62,7 +62,7 @@ export function Servicos() {
 
         <div className="catalogo">
           {areas.map((area) => (
-            <div className="catalogo__grupo" key={area.id}>
+            <div className="catalogo__grupo" key={area.id} data-revelar>
               <div className="catalogo__cabecalho">
                 <h3 className="catalogo__titulo">{area.rotulo}</h3>
                 {area.resumo && <p className="catalogo__resumo">{area.resumo}</p>}

@@ -6,8 +6,11 @@ import { Servicos } from './secoes/Servicos.jsx'
 import { SecaoInstagram } from './secoes/SecaoInstagram.jsx'
 import { OndeFica } from './secoes/OndeFica.jsx'
 import { DefinicoesIlustracoes } from './componentes/Ilustracao.jsx'
+import { useRevelarAoRolar } from './hooks/useRevelarAoRolar.js'
 
 export default function PaginaInicial() {
+  // os blocos com data-revelar (abaixo do banner) aparecem conforme a pessoa rola
+  useRevelarAoRolar()
   return (
     <>
       <DefinicoesIlustracoes />

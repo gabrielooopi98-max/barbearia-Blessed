@@ -19,7 +19,7 @@ export function OndeFica() {
   return (
     <section className="secao secao--clara secao--onde-fica" id="visite">
       <div className="conteiner onde-fica">
-        <div className="onde-fica__cabecalho">
+        <div className="onde-fica__cabecalho" data-revelar>
           <div>
             <p className="chapeu">Onde fica</p>
             <Titulo>{endereco.rua}</Titulo>
@@ -52,7 +52,7 @@ export function OndeFica() {
           </div>
         </div>
 
-        <div className="onde-fica__midia">
+        <div className="onde-fica__midia" data-revelar>
           {fotoFachada && (
             <figure className="fachada">
               <img src={arquivoPublico(fotoFachada.src)} alt={fotoFachada.alt} width={fotoFachada.largura} height={fotoFachada.altura} loading="lazy" />
@@ -69,7 +69,7 @@ export function OndeFica() {
           </div>
         </div>
 
-        <dl className="informacoes">
+        <dl className="informacoes" data-revelar>
           {endereco.referencia && (
             <div>
               <dt>Referência</dt>

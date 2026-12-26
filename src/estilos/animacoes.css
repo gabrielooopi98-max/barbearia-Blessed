@@ -5,6 +5,153 @@
     opacity: 0;
   }
 }
+@keyframes banner-assentar {
+  from {
+    scale: 1.06;
+  }
+}
+@keyframes banner-subir {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes banner-crescer {
+  from {
+    opacity: 0;
+    scale: 0.88;
+  }
+}
+/* a placa se estende sem perder a inclinação (a inclinação vem depois da escala) */
+@keyframes banner-placa {
+  from {
+    transform: skewX(var(--inclinacao-placa)) scaleX(0);
+  }
+  to {
+    transform: skewX(var(--inclinacao-placa)) scaleX(1);
+  }
+}
+@keyframes banner-letreiro {
+  from {
+    color: transparent;
+  }
+}
+@keyframes banner-fio {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes banner-canto-alto {
+  from {
+    opacity: 0;
+    translate: -24% -24%;
+  }
+}
+@keyframes banner-canto-baixo {
+  from {
+    opacity: 0;
+    translate: 24% 24%;
+  }
+}
+
+/* ---------- entrada do banner ----------
+   Quando a página abre, o banner se monta como a placa da fachada: as fotos clareiam e assentam, o
+   endereço e o selo aparecem, cada placa se estende a partir do "+" (no tablet e no celular, do meio),
+   o nome surge em cima dela e os fios correm para as margens; por último, o recado e os botões.
+   Acaba em menos de 2 segundos e acontece uma vez só (o banner não é montado de novo).
+   Cada animação só define o ponto de partida e espera nele até começar (backwards); no fim vale o
+   estilo normal de cada peça. Quem pediu menos movimento vê o banner pronto. */
+@media (prefers-reduced-motion: no-preference) {
+  .banner__imagem {
+    animation:
+      aparecer 0.9s ease-out backwards,
+      banner-assentar 1.8s var(--suavizacao) backwards;
+  }
+  .banner__midia--direita .banner__imagem {
+    animation-delay: 0.12s;
+  }
+  .banner__chapeu {
+    animation: banner-subir 0.7s var(--suavizacao) 0.15s backwards;
+  }
+  .banner__selo {
+    animation: banner-crescer 0.8s var(--suavizacao) 0.25s backwards;
+  }
+  .banner__palavra::before {
+    animation: banner-placa 0.6s var(--suavizacao) 0.35s backwards;
+  }
+  .banner__palavra--esquerda::before,
+  .banner__palavra--esquerda::after {
+    transform-origin: 100% 50%;
+  }
+  .banner__palavra--direita::before,
+  .banner__palavra--direita::after {
+    transform-origin: 0 50%;
+  }
+  .banner__palavra {
+    animation: banner-letreiro 0.45s ease-out 0.55s backwards;
+  }
+  .banner__mais {
+    animation: banner-crescer 0.5s var(--suavizacao) 0.45s backwards;
+  }
+  .banner__palavra::after {
+    animation: banner-fio 0.7s var(--suavizacao) 0.75s backwards;
+  }
+  .banner::before {
+    animation: banner-canto-alto 0.9s var(--suavizacao) 0.6s backwards;
+  }
+  .banner::after {
+    animation: banner-canto-baixo 0.9s var(--suavizacao) 0.6s backwards;
+  }
+  /* os serviços só clareiam, sem se mover: no celular a linha da barbearia é posicionada em relação
+     ao corpo do banner, e mover o parágrafo mudaria essa referência no meio da animação */
+  .banner__servicos {
+    animation: aparecer 0.6s ease-out 0.75s backwards;
+  }
+  .banner__chamada {
+    animation: banner-subir 0.7s var(--suavizacao) 0.85s backwards;
+  }
+  .banner__recado {
+    animation: banner-subir 0.7s var(--suavizacao) 0.92s backwards;
+  }
+  .banner__assinatura {
+    animation: banner-subir 0.7s var(--suavizacao) 0.96s backwards;
+  }
+  .banner__acoes {
+    animation: banner-subir 0.7s var(--suavizacao) 1s backwards;
+  }
+}
+/* tablet e celular: as placas ficam uma embaixo da outra, centradas, então cada uma se estende do meio */
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+  .banner__palavra--esquerda::before,
+  .banner__palavra--direita::before {
+    transform-origin: 50% 50%;
+  }
+}
+
+/* ---------- aparecer ao rolar ----------
+   Cada bloco marcado com data-revelar (abaixo do banner) sobe 20px e aparece quando entra na tela,
+   uma vez só; o useRevelarAoRolar põe a classe .revelado e o atraso de quem entra junto.
+   Só esconde com a classe revelar-ativo no <html> (vem do main.jsx) e para quem não pediu menos
+   movimento: nos outros casos, e na impressão, tudo fica visível e parado. */
+@media (prefers-reduced-motion: no-preference) {
+  .revelar-ativo [data-revelar] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.7s var(--suavizacao) var(--atraso-revelar, 0ms),
+      transform 0.8s var(--suavizacao) var(--atraso-revelar, 0ms);
+  }
+  .revelar-ativo [data-revelar].revelado {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media print {
+  .revelar-ativo [data-revelar] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
