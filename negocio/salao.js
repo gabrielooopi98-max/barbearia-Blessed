@@ -39,9 +39,8 @@ export const salao = {
    */
   anosDeExperiencia: 13,
 
-  /** Do letreiro da fachada: "DESDE 2013" e "UM ESPAÇO PARA SUA FAMÍLIA". Fecham o rodapé. */
+  /** Do letreiro da fachada: "DESDE 2013". Fecha a última linha do rodapé, depois do nome da casa. */
   desde: 2013,
-  lema: 'Um espaço para sua família',
 
   /**
    * Nomes do cartaz da casa ("Cristiano & Camilla"). Os dois também aparecem como

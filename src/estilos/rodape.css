@@ -7,33 +7,43 @@
   padding-bottom: calc(28px + env(safe-area-inset-bottom));
   color: var(--sobre-escuro-2);
 }
-/* assinatura: o logo e a frase do letreiro */
+/* assinatura: o logo e o nome da casa, o mesmo conjunto da marca do cabeçalho, maior.
+   Tudo sai do tamanho do selo, nas proporções de lá em cima (logo 54, nome 28, letra 11, vão 12) */
 .rodape__topo {
+  --selo: clamp(80px, 7vw, 104px);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(20px, 3vw, 40px);
+  gap: calc(var(--selo) * 12 / 54);
   padding-bottom: clamp(44px, 5vw, 64px);
 }
 .rodape__selo {
-  width: clamp(80px, 7vw, 104px);
-  height: clamp(80px, 7vw, 104px);
-}
-.rodape__lema {
-  margin: 0;
-  max-width: 13em;
-  font-family: var(--condensada);
-  font-stretch: 72%;
-  font-weight: 800;
-  font-size: clamp(2.2rem, 4vw, 3.4rem);
-  line-height: 0.95;
-  text-transform: uppercase;
-  text-wrap: balance;
-  color: var(--branco-gelo);
+  width: var(--selo);
+  height: var(--selo);
 }
 .rodape__nome {
-  margin: 14px 0 0;
-  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(2em / 11);
+  margin: 0;
+  font-size: calc(var(--selo) * 11 / 54);
+}
+.rodape__nome-marca {
+  display: block;
+  height: calc(28em / 11);
+  width: auto;
+  aspect-ratio: 102.9 / 31.8;
+  color: var(--branco-gelo);
+}
+.rodape__nome-tipo {
+  font-family: var(--condensada);
+  font-stretch: 85%;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
   color: var(--sobre-escuro-2);
 }
 
@@ -113,19 +123,6 @@
   padding-top: 20px;
   border-top: 1px solid var(--linha-escura);
   font-size: 13.5px;
-}
-.rodape__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-}
-.rodape__base a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.18s;
-}
-.rodape__base a:hover {
-  color: #fff;
 }
 
 .barra-celular {

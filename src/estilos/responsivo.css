@@ -551,16 +551,13 @@
   .destaques {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  /* rodapé no celular: logo em cima da frase;
+  /* rodapé no celular: logo ao lado do nome, como no cabeçalho, sem a cidade (como lá);
      endereço e contato ocupam a linha toda, horários e atalhos dividem a última */
   .rodape__topo {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    gap: 20px;
+    --selo: 72px;
   }
-  .rodape__selo {
-    width: 72px;
-    height: 72px;
+  .rodape__nome-cidade {
+    display: none;
   }
   .rodape__colunas {
     grid-template-columns: repeat(2, minmax(0, 1fr));

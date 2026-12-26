@@ -2,11 +2,11 @@ import { salao } from '../../negocio/salao.js'
 import { LINK_ROTA, LINK_INSTAGRAM, linkWhatsApp } from '../integracoes/links.js'
 import { Icone } from '../componentes/Icone.jsx'
 import { resumoDosHorarios } from '../formatacao/horarios.js'
-import { SeloDaMarca } from '../componentes/Marca.jsx'
+import { SeloDaMarca, NomeDaMarca } from '../componentes/Marca.jsx'
 import { LINKS_NAVEGACAO } from './navegacao.js'
 
-/* Rodapé: a assinatura da casa (logo + a frase do letreiro), tudo o que se procura no fim
-   da página (endereço, contato, horários, atalhos) e a linha legal com "voltar ao topo".
+/* Rodapé: a assinatura da casa (logo + o nome, como no cabeçalho, maior), tudo o que se procura no fim
+   da página (endereço, contato, horários, atalhos) e a linha legal.
    Sem botão de agendar: ele já está no cabeçalho, no banner, em cada serviço e na barra do celular. */
 export function Rodape() {
   const endereco = salao.endereco
@@ -16,13 +16,14 @@ export function Rodape() {
       <div className="conteiner">
         <div className="rodape__topo">
           <SeloDaMarca className="rodape__selo" />
-          <div className="rodape__assinatura">
-            {salao.lema && <p className="rodape__lema">{salao.lema}.</p>}
-            <p className="rodape__nome">
-              {salao.nomeCompleto}
-              {salao.desde && <span> · desde {salao.desde}</span>}
-            </p>
-          </div>
+          {/* o nome igual ao do cabeçalho: o "Blessed" do logo e, embaixo, o que a casa é */}
+          <p className="rodape__nome">
+            <NomeDaMarca className="rodape__nome-marca" />
+            <span className="visualmente-oculto">{salao.nome} </span>
+            <span className="rodape__nome-tipo">
+              Salão e Barbearia<span className="rodape__nome-cidade"> · {endereco.cidade}</span>
+            </span>
+          </p>
         </div>
 
         <div className="rodape__colunas">
@@ -88,11 +89,7 @@ export function Rodape() {
         <div className="rodape__base">
           <span>
             © {new Date().getFullYear()} {salao.nomeCompleto}
-          </span>
-          <span className="rodape__links">
-            <a href="#inicio">
-              Voltar ao topo <span aria-hidden="true">↑</span>
-            </a>
+            {salao.desde && ` · desde ${salao.desde}`}
           </span>
         </div>
       </div>
