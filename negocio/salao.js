@@ -128,19 +128,18 @@ export const galeria = [
 
 /**
  * Antes e depois REAIS: carrosséis que a Camilla postou em colaboração com o perfil
- * da casa. O texto resume a legenda do próprio post. Use [] para esconder o bloco.
+ * da casa. Embaixo das fotos o site mostra só o link do post; o título não aparece,
+ * vai no link para o leitor de tela ("Ver o post: Loiro perolado"). Use [] para esconder o bloco.
  */
 export const antesEDepois = [
   {
     titulo: 'Loiro perolado',
-    observacao: 'Cabelo fino e delicado, com pouco contraste para ficar bem loiro.',
     publicacao: 'https://www.instagram.com/p/DfuySObn4fU/',
     antes: { src: '/fotos/loiro-antes.jpg', alt: 'Antes: cabelo castanho com as pontas loiras desbotadas', largura: 720, altura: 904 },
     depois: { src: '/fotos/loiro-depois.jpg', alt: 'Depois: loiro perolado com ondas', largura: 720, altura: 904 },
   },
   {
     titulo: 'Cacheado descolorido',
-    observacao: 'Descoloração com a técnica certa, sem perder a curvatura dos cachos.',
     publicacao: 'https://www.instagram.com/p/DgVdn_2o5tq/',
     antes: { src: '/fotos/cachos-antes.jpg', alt: 'Antes: cabelo cacheado escuro, sem definição', largura: 720, altura: 900 },
     depois: { src: '/fotos/cachos-depois.jpg', alt: 'Depois: cachos definidos com mechas claras', largura: 720, altura: 900 },

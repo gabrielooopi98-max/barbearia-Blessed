@@ -96,7 +96,6 @@ export function SecaoInstagram() {
           <div className="conteiner antes-depois">
             <div className="antes-depois__cabecalho" data-revelar>
               <h3 className="antes-depois__titulo">Antes e depois</h3>
-              <p className="antes-depois__introducao">Dois trabalhos de coloração da Camilla, como saíram no perfil.</p>
             </div>
             <div className="antes-depois__lista">
               {antesEDepois.map((trabalho) => (
@@ -114,12 +113,12 @@ export function SecaoInstagram() {
                       </div>
                     ))}
                   </div>
+                  {/* embaixo das fotos, só o botão do post, da largura delas (o nome do trabalho fica para o
+                      leitor de tela) */}
                   <figcaption className="antes-depois__legenda">
-                    <span className="antes-depois__nome">{trabalho.titulo}</span>
-                    <a className="antes-depois__link" href={trabalho.publicacao} target="_blank" rel="noopener noreferrer">
-                      Ver o post<span className="visualmente-oculto">: {trabalho.titulo}, no Instagram</span> <Icone nome="seta" tamanho={14} />
+                    <a className="botao botao--contorno botao--largura-total" href={trabalho.publicacao} target="_blank" rel="noopener noreferrer">
+                      <Icone nome="instagram" /> Ver o post<span className="visualmente-oculto">: {trabalho.titulo}, no Instagram</span>
                     </a>
-                    <span className="antes-depois__observacao">{trabalho.observacao}</span>
                   </figcaption>
                 </figure>
               ))}

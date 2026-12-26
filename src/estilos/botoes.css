@@ -116,3 +116,73 @@
 .botao--largura-total {
   width: 100%;
 }
+
+/* ---------- plaquinha de ação (componentes/PlacaDaAcao.jsx) ----------
+   Inclinada como as placas do banner, só no contorno. Quando a pessoa passa no link ou no botão que
+   a contém (ou chega nele pelo teclado, ou toca), a mesma placa em vermelho, com a letra branca, é
+   revelada da esquerda, como as placas do banner se estendem na entrada. A cópia vermelha
+   (.placa-acao__cheia) fica por cima e é recortada com a mesma inclinação: o vermelho e a letra
+   branca andam juntos, sem a letra sumir no meio. Usada no "Agendar" de cada serviço; serve para
+   qualquer link ou botão sobre fundo claro. */
+.placa-acao {
+  --altura-placa: 36px;
+  --recuo-esquerda: 16px;
+  --recuo-direita: 14px;
+  --vao-placa: 8px;
+  --cor-contorno: var(--tinta);
+  /* o quanto a inclinação passa da caixa em cada ponta: metade da altura vezes tan(9°) */
+  --sobra-placa: calc(var(--altura-placa) * 0.0792);
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vao-placa);
+  min-height: var(--altura-placa);
+  margin-right: var(--sobra-placa); /* o canto de cima, inclinado, para na borda da caixa */
+  padding: 0 var(--recuo-direita) 0 var(--recuo-esquerda);
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tinta);
+}
+.placa-acao::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px var(--cor-contorno);
+  transform: skewX(var(--inclinacao-placa, -9deg));
+}
+/* a cópia vermelha: do tamanho da placa inclinada (passa a sobra de cada lado), com o conteúdo no
+   mesmo lugar do de baixo. Fechada, é só a linha inclinada da esquerda; aberta, a placa inteira. */
+.placa-acao__cheia {
+  position: absolute;
+  inset: 0 calc(-1 * var(--sobra-placa));
+  display: flex;
+  align-items: center;
+  gap: var(--vao-placa);
+  padding: 0 calc(var(--recuo-direita) + var(--sobra-placa)) 0 calc(var(--recuo-esquerda) + var(--sobra-placa));
+  background: var(--vermelho);
+  color: #fff;
+  user-select: none;
+  clip-path: polygon(calc(2 * var(--sobra-placa)) 0, calc(2 * var(--sobra-placa)) 0, 0 100%, 0 100%);
+  transition: clip-path 0.32s var(--suavizacao);
+}
+.placa-acao svg {
+  color: var(--vermelho);
+  transition: transform 0.18s var(--suavizacao);
+}
+.placa-acao__cheia svg {
+  color: #fff;
+}
+:is(a, button):is(:hover, :active, :focus-visible) > .placa-acao > .placa-acao__cheia {
+  clip-path: polygon(calc(2 * var(--sobra-placa)) 0, 100% 0, calc(100% - 2 * var(--sobra-placa)) 100%, 0 100%);
+}
+:is(a, button):is(:hover, :active, :focus-visible) > .placa-acao svg {
+  transform: translateX(3px);
+}

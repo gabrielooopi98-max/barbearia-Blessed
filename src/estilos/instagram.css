@@ -130,7 +130,7 @@
   background: var(--vermelho);
 }
 
-/* antes e depois: cada trabalho em par, com o resumo da legenda do próprio post */
+/* antes e depois: cada trabalho em par, e embaixo o link para o post */
 .antes-depois {
   margin-top: clamp(64px, 8vw, 112px);
 }
@@ -152,12 +152,6 @@
   line-height: 1;
   text-transform: uppercase;
   color: #fff;
-}
-.antes-depois__introducao {
-  margin: 0;
-  font-size: 15px;
-  text-wrap: pretty;
-  color: var(--sobre-escuro-2);
 }
 .antes-depois__lista {
   display: grid;
@@ -220,54 +214,14 @@
 .antes-depois__etiqueta--depois::before {
   background: var(--vermelho);
 }
+/* "Ver o post": o botão de contorno do site, da largura das fotos */
 .antes-depois__legenda {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 6px 20px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
-.antes-depois__nome {
-  font-family: var(--condensada);
-  font-stretch: 80%;
-  font-weight: 800;
-  font-size: 21px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #fff;
-}
-.antes-depois__observacao {
-  grid-column: 1 / -1;
-  max-width: 40em;
-  text-wrap: pretty;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--sobre-escuro-2);
-}
-.antes-depois__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--condensada);
-  font-stretch: 88%;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sobre-escuro);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.18s;
-}
-.antes-depois__link svg,
 .quem-atende__perfil svg {
   color: var(--vermelho);
   transition: transform 0.2s var(--suavizacao);
 }
-.antes-depois__link:hover {
-  color: #fff;
-}
-.antes-depois__link:hover svg,
 .quem-atende__item:hover .quem-atende__perfil svg {
   transform: translateX(3px);
 }

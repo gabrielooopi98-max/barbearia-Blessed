@@ -3,8 +3,11 @@ import { LINK_INSTAGRAM, linkWhatsApp } from '../integracoes/links.js'
 import { useAgendamento } from '../agendamento/contextoAgendamento.js'
 import { Icone } from '../componentes/Icone.jsx'
 import { Titulo } from '../componentes/Titulo.jsx'
+import { PlacaDaAcao } from '../componentes/PlacaDaAcao.jsx'
 
-/* Uma linha por serviço; a linha inteira leva ao agendamento dele (ou ao WhatsApp, quando é sob consulta). */
+/* Uma linha por serviço; a linha inteira leva ao agendamento dele (ou ao WhatsApp, quando é sob consulta).
+   A ação é uma plaquinha inclinada (PlacaDaAcao); o ::after do botão cobre a linha toda, então passar
+   em qualquer ponto da linha já enche a placa. */
 function LinhaServico({ servico }) {
   const { abrirAgendamento } = useAgendamento()
   return (
@@ -19,11 +22,11 @@ function LinhaServico({ servico }) {
           rel="noopener noreferrer"
           aria-label={`Falar sobre ${servico.nome} no WhatsApp`}
         >
-          Conversar <Icone nome="whatsapp" tamanho={16} />
+          <PlacaDaAcao rotulo="Conversar" icone="whatsapp" />
         </a>
       ) : (
         <button className="catalogo__acao" onClick={() => abrirAgendamento({ idServico: servico.id })} aria-label={`Agendar ${servico.nome}`}>
-          Agendar <Icone nome="seta" tamanho={16} />
+          <PlacaDaAcao rotulo="Agendar" icone="seta" />
         </button>
       )}
     </li>

@@ -425,6 +425,16 @@
     grid-column: 2;
     grid-row: 1 / span 2;
   }
+  /* a plaquinha mais justa, para sobrar largura para a descrição */
+  .catalogo__item {
+    column-gap: 16px;
+  }
+  .catalogo__acao .placa-acao {
+    --altura-placa: 34px;
+    --recuo-esquerda: 13px;
+    --recuo-direita: 11px;
+    --vao-placa: 6px;
+  }
   .catalogo__nome {
     font-size: 17px;
   }
@@ -454,30 +464,9 @@
   .instagram__destaques {
     gap: 8px 18px;
   }
-  .antes-depois__cabecalho {
-    display: block;
-  }
-  .antes-depois__introducao {
-    margin-top: 10px;
-  }
   .antes-depois__lista {
     gap: 40px;
     margin-top: 22px;
-  }
-  .antes-depois__nome {
-    font-size: 19px;
-  }
-  /* legenda numa coluna só: nome, texto e o link por último */
-  .antes-depois__legenda {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .antes-depois__observacao {
-    grid-row: 2;
-  }
-  .antes-depois__link {
-    grid-row: 3;
-    justify-self: start;
-    margin-top: 6px;
   }
   .faixa-fotos__etiqueta {
     left: 12px;

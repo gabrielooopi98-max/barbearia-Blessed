@@ -90,18 +90,40 @@
   padding-bottom: 16px;
   border-bottom: 2px solid var(--tinta);
 }
+/* o nome de cada área numa placa inclinada, como BARBEARIA e SALÃO no banner (mesma letra, mesma
+   inclinação), alternando preta e vermelha: barbearia preta, salão vermelha, como lá, e assim por
+   diante. A placa é desenhada atrás do nome (::before) para inclinar só o fundo; o recuo da esquerda
+   é o que a inclinação passa da caixa embaixo, para o canto da placa alinhar com o texto do resumo. */
 .catalogo__titulo {
-  margin: 0;
-  font-family: var(--condensada);
-  font-stretch: 72%;
-  font-weight: 800;
-  font-size: clamp(2rem, 2.8vw, 2.6rem);
-  line-height: 0.95;
-  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 0;
+  width: fit-content;
+  margin: 0 0 0 0.1em;
+  padding: 0.2em 0.42em 0.1em; /* em cima cabe o til do SALÃO e o acento da ESTÉTICA */
+  font-family: var(--placa);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: 0;
   text-transform: uppercase;
+  color: #fff;
+}
+.catalogo__titulo::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--tinta);
+  transform: skewX(var(--inclinacao-placa, -9deg));
+  transform-origin: 0 50%;
+}
+.catalogo__grupo:nth-child(even) .catalogo__titulo::before {
+  background: var(--vermelho);
 }
 .catalogo__resumo {
-  margin: 10px 0 0;
+  margin: 14px 0 0;
   max-width: 40em;
   font-size: 15px;
   line-height: 1.55;
@@ -145,37 +167,17 @@
   line-height: 1.45;
   color: var(--tinta-suave); /* idem: legível por cima do cinza do fundo */
 }
+/* a ação de cada linha é uma plaquinha inclinada (.placa-acao, em botoes.css) */
 .catalogo__acao {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  font-family: var(--condensada);
-  font-stretch: 88%;
-  font-weight: 800;
-  font-size: 13.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
   text-decoration: none;
-  color: inherit;
-  transition: color 0.18s;
 }
-/* a linha toda é o alvo do toque */
+/* a linha toda é o alvo do toque (e passar em qualquer ponto dela já enche a placa) */
 .catalogo__acao::after {
   content: '';
   position: absolute;
   inset: 0;
-}
-.catalogo__acao svg {
-  color: var(--vermelho);
-  transition: transform 0.18s var(--suavizacao);
-}
-.catalogo__item:hover .catalogo__acao {
-  color: var(--vermelho);
-}
-.catalogo__item:hover .catalogo__acao svg {
-  transform: translateX(4px);
 }
 .catalogo__item:has(.catalogo__acao:focus-visible) {
   outline: 2px solid var(--vermelho);
