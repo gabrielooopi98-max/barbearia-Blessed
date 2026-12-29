@@ -5,7 +5,6 @@ import { BannerPrincipal } from './secoes/BannerPrincipal.jsx'
 import { Servicos } from './secoes/Servicos.jsx'
 import { SecaoInstagram } from './secoes/SecaoInstagram.jsx'
 import { OndeFica } from './secoes/OndeFica.jsx'
-import { DefinicoesIlustracoes } from './componentes/Ilustracao.jsx'
 import { useRevelarAoRolar } from './hooks/useRevelarAoRolar.js'
 
 export default function PaginaInicial() {
@@ -13,7 +12,6 @@ export default function PaginaInicial() {
   useRevelarAoRolar()
   return (
     <>
-      <DefinicoesIlustracoes />
       <a className="pular-para-conteudo" href="#servicos">
         Pular para os serviços
       </a>

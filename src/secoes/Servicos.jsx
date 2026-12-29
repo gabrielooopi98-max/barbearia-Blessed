@@ -1,4 +1,4 @@
-import { areas, servicos } from '../../negocio/salao.js'
+import { salao, areas, servicos } from '../../negocio/salao.js'
 import { LINK_INSTAGRAM, linkWhatsApp } from '../integracoes/links.js'
 import { useAgendamento } from '../agendamento/contextoAgendamento.js'
 import { Icone } from '../componentes/Icone.jsx'
@@ -17,7 +17,7 @@ function LinhaServico({ servico }) {
       {servico.sobConsulta ? (
         <a
           className="catalogo__acao"
-          href={linkWhatsApp(`Olá! Quero saber sobre ${servico.nome.toLowerCase()} na Blessed.`)}
+          href={linkWhatsApp(`Olá! Quero saber sobre ${servico.nome.toLowerCase()} na ${salao.nomeCompleto}.`)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Falar sobre ${servico.nome} no WhatsApp`}
@@ -45,9 +45,9 @@ export function Servicos() {
         <div className="servicos__lateral">
           <div className="servicos__cabecalho" data-revelar>
             <p className="chapeu">Serviços</p>
-            <Titulo>Para todos os estilos. Um só lugar.</Titulo>
+            <Titulo>Cada detalhe do seu visual importa.</Titulo>
             <p className="servicos__nota">
-              Toque no serviço para ir direto ao agendamento. As promoções do salão saem primeiro no{' '}
+              Toque no serviço para ir direto ao agendamento. As novidades saem primeiro no{' '}
               <a href={LINK_INSTAGRAM} target="_blank" rel="noopener noreferrer">
                 Instagram
               </a>

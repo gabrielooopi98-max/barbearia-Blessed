@@ -36,11 +36,6 @@
     color: transparent;
   }
 }
-@keyframes banner-fio {
-  from {
-    scale: 0 1;
-  }
-}
 @keyframes banner-canto-alto {
   from {
     opacity: 0;
@@ -76,25 +71,19 @@
   .banner__selo {
     animation: banner-crescer 0.8s var(--suavizacao) 0.25s backwards;
   }
+  /* as placas, empilhadas e centradas, se estendem do meio; a de baixo um pouco depois */
   .banner__palavra::before {
     animation: banner-placa 0.6s var(--suavizacao) 0.35s backwards;
+    transform-origin: 50% 50%;
   }
-  .banner__palavra--esquerda::before,
-  .banner__palavra--esquerda::after {
-    transform-origin: 100% 50%;
-  }
-  .banner__palavra--direita::before,
-  .banner__palavra--direita::after {
-    transform-origin: 0 50%;
+  .banner__palavra--direita::before {
+    animation-delay: 0.45s;
   }
   .banner__palavra {
     animation: banner-letreiro 0.45s ease-out 0.55s backwards;
   }
-  .banner__mais {
-    animation: banner-crescer 0.5s var(--suavizacao) 0.45s backwards;
-  }
-  .banner__palavra::after {
-    animation: banner-fio 0.7s var(--suavizacao) 0.75s backwards;
+  .banner__palavra--direita {
+    animation-delay: 0.65s;
   }
   .banner::before {
     animation: banner-canto-alto 0.9s var(--suavizacao) 0.6s backwards;
@@ -102,7 +91,7 @@
   .banner::after {
     animation: banner-canto-baixo 0.9s var(--suavizacao) 0.6s backwards;
   }
-  /* os serviços só clareiam, sem se mover: no celular a linha da barbearia é posicionada em relação
+  /* os serviços só clareiam, sem se mover: no celular o primeiro grupo é posicionado em relação
      ao corpo do banner, e mover o parágrafo mudaria essa referência no meio da animação */
   .banner__servicos {
     animation: aparecer 0.6s ease-out 0.75s backwards;
@@ -118,13 +107,6 @@
   }
   .banner__acoes {
     animation: banner-subir 0.7s var(--suavizacao) 1s backwards;
-  }
-}
-/* tablet e celular: as placas ficam uma embaixo da outra, centradas, então cada uma se estende do meio */
-@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
-  .banner__palavra--esquerda::before,
-  .banner__palavra--direita::before {
-    transform-origin: 50% 50%;
   }
 }
 
