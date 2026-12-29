@@ -7,24 +7,27 @@
   color: var(--branco-gelo);
   /* o banner mede a si mesmo (cqw), sem contar a barra de rolagem */
   container-type: inline-size;
+  /* largura da placa mais larga (VINICIO SIQUEIRA: 9,91 da fonte da placa, mais a margem e a inclinação),
+     em fontes do título: é ela que limita o tamanho do título em cada tela. Medida para este nome:
+     se o nome mudar, meça de novo. */
+  --largura-placa-longa: 7.92;
 }
-/* A fachada da Blessed tem uma placa: "BARBEARIA + SALÃO FEMININO". O banner é essa placa.
-   As duas fotos ocupam o fundo em preto e branco, uma de cada lado, e escurecem na emenda; no meio,
-   o endereço, o selo da casa e, em letra grande, BARBEARIA + SALÃO, cada nome na sua placa inclinada
-   (preta com contorno e vermelha), com um fio vermelho de cada lado, e o que a casa faz.
-   Tudo em cor lisa: o vermelho, o preto e o branco da casa, sem brilho nem degradê no letreiro. */
+/* O banner é a placa da casa. As duas fotos ocupam o fundo em preto e branco, uma de cada lado (as
+   duas unidades), e escurecem na emenda; no meio, os bairros das unidades, o selo da casa e o nome em
+   letra grande, empilhado como no logo e na placa da fachada: BARBEARIA numa placa inclinada preta com
+   contorno, VINICIO SIQUEIRA embaixo, na placa da cor da casa; depois, o que a casa faz.
+   Tudo em cor lisa: o preto e o branco do logo e o tijolo da casa, sem brilho nem degradê no letreiro. */
 .banner__grade {
   /* o selo é o brasão da placa: grande, mas medido também pela altura da tela, para os botões
      continuarem na primeira dobra em notebook baixo */
-  --tamanho-selo: clamp(120px, min(12.5cqw, 21svh), 196px);
-  --espaco-titulo: clamp(20px, 2.4cqw, 36px);
+  --tamanho-selo: clamp(110px, min(11.5cqw, 18svh), 180px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: clamp(560px, calc(100svh - var(--altura-cabecalho)), 900px);
 }
 
 /* faixas diagonais em dois cantos (em cima à esquerda, embaixo à direita), na linguagem das faixas dos
-   fundos de Serviços e do Instagram: três faixas claras e uma vermelha, paralelas à diagonal do canto */
+   fundos de Serviços e do Instagram: três faixas claras e uma da cor da casa, paralelas à diagonal do canto */
 .banner::before,
 .banner::after {
   content: '';
@@ -35,7 +38,7 @@
   pointer-events: none;
   --tamanho-canto: clamp(120px, 16vw, 250px);
   --faixas-do-canto: transparent 0 9%, var(--faixa-clara) 9% 15%, transparent 15% 21%, var(--faixa-clara) 21% 27%,
-    transparent 27% 33%, var(--faixa-clara) 33% 39%, transparent 39% 44.5%, var(--vermelho) 44.5% 47%, transparent 47%;
+    transparent 27% 33%, var(--faixa-clara) 33% 39%, transparent 39% 44.5%, var(--destaque) 44.5% 47%, transparent 47%;
   --faixa-clara: rgba(245, 245, 245, 0.2);
 }
 .banner::before {
@@ -82,7 +85,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* em preto e branco: o vermelho da placa e do botão fica sendo a única cor do banner */
+  /* em preto e branco: a cor da casa, na placa e no botão, fica sendo a única cor do banner */
   filter: grayscale(1) contrast(1.08);
 }
 .banner__midia--esquerda .banner__imagem {
@@ -104,16 +107,11 @@
   justify-content: flex-end;
   text-align: center;
   padding: clamp(40px, 4vw, 64px) var(--margem-lateral) clamp(44px, 4.6vw, 68px);
-  /* tamanho do título: a placa da BARBEARIA (4,75 vezes esta fonte, mais a margem da placa) de um lado
-     do "+", a do SALÃO na mesma coluna do outro lado, dentro da largura do conteúdo do site */
-  --tamanho-titulo: clamp(3rem, min(calc((min(100cqw, var(--largura-conteudo)) - 2 * var(--margem-lateral)) / 11.9), 13svh), 8rem);
-  --espaco-titulo: calc(var(--tamanho-titulo) * 0.2);
-  --tamanho-mais: calc(var(--tamanho-titulo) * 0.62);
-  /* os dois fios dos lados com o mesmo comprimento: o espaço que sobra à esquerda da placa da BARBEARIA,
-     que é a mais larga (metade do título menos 6,05 fontes: meio "+", o vão, a placa e a folga do fio) */
-  --comprimento-fio: clamp(0px, (100cqw - 2 * var(--margem-lateral)) / 2 - 6.05 * var(--tamanho-titulo), 190px);
+  /* tamanho do título: a placa mais larga cabe na largura do conteúdo; e, como são duas placas
+     empilhadas, a altura da tela também limita, para os botões ficarem na primeira dobra */
+  --tamanho-titulo: clamp(2.2rem, min(calc((min(100cqw, var(--largura-conteudo)) - 2 * var(--margem-lateral)) / var(--largura-placa-longa)), 9.5svh), 6.6rem);
 }
-/* o endereço, com um traço vermelho inclinado no meio, no eixo do selo */
+/* os bairros das unidades (ou o endereço), com um traço inclinado na cor da casa no meio, no eixo do selo */
 .banner__chapeu {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -160,7 +158,7 @@
   grid-area: 1 / 2;
   width: 2px;
   height: 1.9em;
-  background: var(--vermelho);
+  background: var(--destaque);
   transform: skewX(-14deg);
 }
 
@@ -180,14 +178,12 @@
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
 }
 
-/* a placa: BARBEARIA + SALÃO. As colunas iguais deixam cada palavra do seu lado da emenda, sobre a
-   sua foto, e o "+" no eixo do selo. O título corta o que passa da sua caixa: é assim que os fios
-   vermelhos dos lados param na margem do conteúdo. */
+/* a placa: BARBEARIA em cima e o nome embaixo, as duas centradas no eixo do selo, como no logo */
 .banner__titulo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--tamanho-mais) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  column-gap: var(--espaco-titulo);
+  row-gap: 0.12em;
   width: 100%;
   margin: 0;
   font-family: var(--condensada);
@@ -199,19 +195,18 @@
   letter-spacing: 0.005em;
   color: #fff;
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
-  overflow: clip;
   /* As palavras das placas são em Archivo itálica, peso 900, largura normal: mais larga que a condensada
      do resto do título; com 0,727 da fonte do título, BARBEARIA ocupa a largura que a conta prevê. */
   --escala-placa: 0.727;
   /* margem de cima e de baixo dentro da placa, na fonte da placa (o celular usa as duas para alinhar a
-     placa ao selo); em cima cabe o til do SALÃO */
+     placa ao selo); em cima cabe um acento */
   --placa-topo: 0.2em;
   --placa-base: 0.1em;
   /* inclinação da placa, a mesma da letra itálica */
   --inclinacao-placa: -9deg;
 }
-/* cada nome numa placa inclinada de cor lisa: a barbearia em preto com contorno claro, o salão no
-   vermelho da casa. A placa é desenhada atrás da palavra (::before) para inclinar só o fundo; a letra
+/* cada palavra numa placa inclinada de cor lisa: BARBEARIA em preto com contorno claro, o nome na
+   cor da casa. A placa é desenhada atrás da palavra (::before) para inclinar só o fundo; a letra
    já vem inclinada da fonte. */
 .banner__palavra {
   position: relative;
@@ -235,46 +230,15 @@
   border-radius: 4px;
   transform: skewX(var(--inclinacao-placa));
 }
-.banner__palavra--esquerda {
-  justify-self: end;
-}
 .banner__palavra--esquerda::before {
   background: var(--preto);
   box-shadow: inset 0 0 0 2px rgba(245, 245, 245, 0.82);
 }
-.banner__palavra--direita {
-  justify-self: start;
-}
 .banner__palavra--direita::before {
-  background: var(--vermelho);
-}
-/* um fio vermelho de cada lado do título, saindo da placa para a margem; o título corta o que passa */
-.banner__palavra::after {
-  content: '';
-  position: absolute;
-  top: calc(50% - 1px);
-  width: var(--comprimento-fio);
-  height: 2px;
-  background: var(--vermelho);
-}
-.banner__palavra--esquerda::after {
-  right: calc(100% + 0.32em);
-}
-.banner__palavra--direita::after {
-  left: calc(100% + 0.32em);
-}
-.banner__mais {
-  justify-self: center;
-  font-weight: 700;
-  line-height: 1;
-  /* branco entre as placas: vermelho, ele se perderia encostado na placa do salão */
-  color: #fff;
-  text-shadow: none;
-  /* o "+" assenta no meio da altura das maiúsculas */
-  transform: translateY(-0.03em);
+  background: var(--destaque);
 }
 /* o que a casa faz, numa linha só embaixo das placas, espaçada como a linha de serviços da fachada,
-   com um ponto vermelho entre um serviço e outro */
+   com um ponto na cor da casa entre um serviço e outro */
 .banner__servicos {
   margin: clamp(16px, 1.6vw, 24px) -0.34em 0 0; /* o -0,34em tira o espaço que sobra depois da última letra */
   font-family: var(--condensada);
@@ -294,7 +258,7 @@
   margin: 0 0.95em 0 0.61em; /* 0,61 + 0,34 do espaço da letra = 0,95 de cada lado */
   border-radius: 50%;
   vertical-align: 0.2em;
-  background: var(--vermelho);
+  background: var(--destaque);
 }
 
 /* --- recado e ações --- */
@@ -326,7 +290,7 @@
 }
 .banner__assinatura::before {
   content: '— ';
-  color: var(--vermelho);
+  color: var(--destaque);
 }
 .banner__acoes {
   align-self: stretch;

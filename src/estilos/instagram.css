@@ -55,7 +55,7 @@
   transition: color 0.18s;
 }
 .instagram__perfil:hover .instagram__usuario {
-  color: var(--vermelho);
+  color: var(--destaque);
 }
 .instagram__texto {
   margin: 18px 0 0;
@@ -127,7 +127,7 @@
   content: '';
   width: 22px;
   height: 2px;
-  background: var(--vermelho);
+  background: var(--destaque);
 }
 
 /* antes e depois: cada trabalho em par, e embaixo o link para o post */
@@ -212,14 +212,14 @@
   color: #fff;
 }
 .antes-depois__etiqueta--depois::before {
-  background: var(--vermelho);
+  background: var(--destaque);
 }
 /* "Ver o post": o botão de contorno do site, da largura das fotos */
 .antes-depois__legenda {
   margin-top: 12px;
 }
 .quem-atende__perfil svg {
-  color: var(--vermelho);
+  color: var(--destaque);
   transition: transform 0.2s var(--suavizacao);
 }
 .quem-atende__item:hover .quem-atende__perfil svg {
@@ -303,7 +303,7 @@
   transition: color 0.18s;
 }
 .quem-atende__item:hover .quem-atende__nome {
-  color: var(--vermelho);
+  color: var(--destaque);
 }
 .quem-atende__item:hover .quem-atende__perfil {
   color: #fff;
@@ -332,7 +332,7 @@
   transition: color 0.18s;
 }
 .instagram__destaques a:hover {
-  color: var(--vermelho);
+  color: var(--destaque);
 }
 .destaques__titulo {
   margin: 0 0 22px;
@@ -367,12 +367,13 @@
   outline-offset: -6px;
   transition: border-color 0.18s;
 }
-.destaque__anel .ilustracao {
-  width: 62%;
-  height: auto;
+/* a capa do destaque é o selo da casa, com uma folga dentro do anel, como no Instagram */
+.destaque__selo {
+  width: 88%;
+  height: 88%;
 }
 .destaque:hover .destaque__anel {
-  border-color: var(--vermelho);
+  border-color: var(--destaque);
 }
 .destaque__nome {
   font-family: var(--condensada);

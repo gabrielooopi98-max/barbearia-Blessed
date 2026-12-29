@@ -1,21 +1,7 @@
-import { quemAtende, galeria, salao, antesEDepois } from '../../negocio/salao.js'
+import { quemAtende, galeria, salao, antesEDepois, destaquesInstagram } from '../../negocio/salao.js'
 import { LINK_INSTAGRAM, arquivoPublico } from '../integracoes/links.js'
 import { Icone } from '../componentes/Icone.jsx'
-import { Ilustracao } from '../componentes/Ilustracao.jsx'
 import { SeloDaMarca } from '../componentes/Marca.jsx'
-
-/* Destaques reais do Instagram da casa */
-const DESTAQUES = [
-  { rotulo: 'Barbearia', icone: 'navalha' },
-  { rotulo: 'Cabelos', icone: 'secador' },
-  { rotulo: 'Unhas', icone: 'esmalte' },
-  { rotulo: 'Promoções salão', icone: 'tesoura' },
-  { rotulo: 'Make', icone: 'batom' },
-  { rotulo: 'Noivas', icone: 'alianca' },
-  { rotulo: 'Tranças', icone: 'tranca' },
-  { rotulo: 'Limpeza de pele', icone: 'pote' },
-  { rotulo: 'Cone hindu', icone: 'cone' },
-]
 
 /* O perfil da casa, organizado como o próprio Instagram: primeiro a ficha do perfil
    (quem é, quem atende, os destaques), depois o conteúdo (fotos e antes e depois).
@@ -35,7 +21,7 @@ export function SecaoInstagram() {
               <SeloDaMarca className="instagram__avatar" />
               <span className="instagram__usuario">@{salao.instagram}</span>
             </a>
-            <p className="instagram__texto">Os trabalhos da casa, as promoções do salão e as novidades saem primeiro por lá.</p>
+            <p className="instagram__texto">Os trabalhos, a resenha e as novidades da casa saem primeiro por lá.</p>
           </div>
           <a className="botao botao--contorno botao--grande" href={LINK_INSTAGRAM} target="_blank" rel="noopener noreferrer">
             <Icone nome="instagram" /> Seguir no Instagram
@@ -65,13 +51,13 @@ export function SecaoInstagram() {
                 </dd>
               </div>
             )}
-            {temFotos && (
+            {temFotos && destaquesInstagram.length > 0 && (
               <div className="perfil__linha">
                 <dt className="perfil__rotulo">Destaques</dt>
                 <dd className="perfil__valor instagram__destaques">
-                  {DESTAQUES.map((destaque) => (
-                    <a key={destaque.rotulo} href={LINK_INSTAGRAM} target="_blank" rel="noopener noreferrer">
-                      {destaque.rotulo}
+                  {destaquesInstagram.map((destaque) => (
+                    <a key={destaque} href={LINK_INSTAGRAM} target="_blank" rel="noopener noreferrer">
+                      {destaque}
                     </a>
                   ))}
                 </dd>
@@ -126,17 +112,18 @@ export function SecaoInstagram() {
           </div>
         )}
 
-        {!temFotos && (
+        {!temFotos && destaquesInstagram.length > 0 && (
           <div className="conteiner">
             <p className="destaques__titulo">Destaques do perfil</p>
             <ul className="destaques">
-              {DESTAQUES.map((destaque) => (
-                <li key={destaque.rotulo}>
+              {destaquesInstagram.map((destaque) => (
+                <li key={destaque}>
+                  {/* as capas dos destaques da casa são o próprio logo */}
                   <a href={LINK_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="destaque">
                     <span className="destaque__anel">
-                      <Ilustracao nome={destaque.icone} tamanho={64} />
+                      <SeloDaMarca className="destaque__selo" />
                     </span>
-                    <span className="destaque__nome">{destaque.rotulo}</span>
+                    <span className="destaque__nome">{destaque}</span>
                   </a>
                 </li>
               ))}

@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { areas, regrasAgendamento, servicos, servicoPorId, diaDaSemana } from '../../negocio/salao.js'
+import { salao, areas, regrasAgendamento, servicos, servicoPorId, diaDaSemana } from '../../negocio/salao.js'
 import { numeroDoDia, dataPorExtenso, mesAbreviado } from '../formatacao/datas.js'
 import { rotuloPreco } from '../formatacao/precos.js'
 import { linkWhatsApp } from '../integracoes/links.js'
@@ -44,7 +44,7 @@ export function EtapaServicos({ area, setArea, escolhidos, alternar }) {
           if (servico.sobConsulta) {
             return (
               <li key={servico.id}>
-                <a className="agendamento-servico agendamento-servico--consulta" href={linkWhatsApp(`Olá! Quero saber sobre ${servico.nome} na Blessed.`)} target="_blank" rel="noopener noreferrer">
+                <a className="agendamento-servico agendamento-servico--consulta" href={linkWhatsApp(`Olá! Quero saber sobre ${servico.nome.toLowerCase()} na ${salao.nomeCompleto}.`)} target="_blank" rel="noopener noreferrer">
                   <span className="agendamento-servico__marca agendamento-servico__marca--whatsapp" aria-hidden="true">
                     <Icone nome="whatsapp" tamanho={16} />
                   </span>

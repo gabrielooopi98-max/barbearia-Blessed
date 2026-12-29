@@ -8,7 +8,8 @@
   color: var(--sobre-escuro-2);
 }
 /* assinatura: o logo e o nome da casa, o mesmo conjunto da marca do cabeçalho, maior.
-   Tudo sai do tamanho do selo, nas proporções de lá em cima (logo 54, nome 28, letra 11, vão 12) */
+   Tudo sai do tamanho do selo, nas proporções de lá em cima (logo 54, letra 11, vão 12; a altura do nome
+   é a do cabeçalho, --altura-nome) */
 .rodape__topo {
   --selo: clamp(80px, 7vw, 104px);
   display: grid;
@@ -31,9 +32,9 @@
 }
 .rodape__nome-marca {
   display: block;
-  height: calc(28em / 11);
+  height: calc(var(--altura-nome) * 1em / 11);
   width: auto;
-  aspect-ratio: 102.9 / 31.8;
+  aspect-ratio: var(--proporcao-nome);
   color: var(--branco-gelo);
 }
 .rodape__nome-tipo {
@@ -72,6 +73,29 @@
   text-transform: uppercase;
   color: var(--sobre-escuro-2);
 }
+/* com mais de uma unidade, cada endereço vem com o nome da unidade em cima e a sua rota embaixo */
+.rodape__unidade {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.rodape__unidade + .rodape__unidade {
+  margin-top: 14px;
+}
+.rodape__unidade-nome {
+  margin: 0;
+  font-family: var(--condensada);
+  font-stretch: 88%;
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sobre-escuro);
+}
+.rodape__unidade-rotulo {
+  color: var(--sobre-escuro-2);
+}
 .rodape__coluna address {
   font-style: normal;
   line-height: 1.6;
@@ -92,7 +116,7 @@
 }
 .rodape__coluna a:hover {
   color: #fff;
-  text-decoration-color: var(--vermelho);
+  text-decoration-color: var(--destaque);
 }
 .rodape__mais {
   display: inline-flex;
@@ -107,7 +131,7 @@
   text-transform: uppercase;
 }
 .rodape__mais svg {
-  color: var(--vermelho);
+  color: var(--destaque);
   transition: transform 0.2s var(--suavizacao);
 }
 .rodape__mais:hover svg {

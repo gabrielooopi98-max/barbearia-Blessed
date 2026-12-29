@@ -31,15 +31,8 @@
   }
 }
 
-/* abaixo disso o fio ao lado da BARBEARIA ficaria um toco: sem fios */
-@media (max-width: 1359px) {
-  .banner__palavra::after {
-    display: none;
-  }
-}
-
 /* tablet em pé: como no desktop, as fotos ficam atrás do texto, uma de cada lado, e escurecem para
-   baixo sem sumir; a placa vira coluna (BARBEARIA + SALÃO), sem os fios dos lados */
+   baixo sem sumir; as placas empilhadas crescem até a mais larga encher a largura */
 @media (max-width: 899px) {
   .banner__grade {
     --tamanho-selo: clamp(104px, 17cqw, 150px);
@@ -55,17 +48,8 @@
     padding: clamp(96px, 20cqw, 170px) var(--margem-lateral) 52px;
   }
   .banner__titulo {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    font-size: clamp(2.6rem, 15cqw, 6rem);
+    font-size: min(clamp(2.6rem, 15cqw, 6rem), calc((100cqw - 2 * var(--margem-lateral)) / var(--largura-placa-longa)));
     line-height: 0.88;
-  }
-  .banner__palavra--esquerda,
-  .banner__palavra--direita {
-    justify-self: center;
-  }
-  .banner__mais {
-    font-size: 0.7em;
   }
   .banner__servicos {
     margin-top: 18px;
@@ -85,18 +69,18 @@
 }
 
 /* Celular: três faixas, como uma capa.
-   1. Em cima, a foto da barbearia inteira (quadrada, sem corte), com o endereço no alto.
-   2. No meio, a placa: BARBEARIA, o selo e SALÃO, empilhados e centrados na emenda das fotos. O selo
-      faz o papel do "+" e o fio vermelho da emenda passa por trás dele; BARBEARIA fica sobre a capa
-      do cliente, não sobre o rosto. Cada placa leva embaixo os serviços do seu lado.
-   3. Embaixo, sobre a foto do salão escurecida, o recado e os botões.
-   O espaço até o selo é sempre 16px (da linha de serviços da barbearia, em cima; da placa do SALÃO,
-   embaixo); as medidas saem das variáveis abaixo. */
+   1. Em cima, a foto da Matriz inteira (quadrada, sem corte), com os bairros das unidades no alto.
+   2. No meio, a placa: BARBEARIA, o selo e o nome, empilhados e centrados na emenda das fotos (como no
+      logo: BARBEARIA em cima, o nome embaixo); o fio da cor da casa na emenda passa por trás do selo.
+      Cada placa leva embaixo um grupo de serviços.
+   3. Embaixo, sobre a foto da Filial escurecida, o recado e os botões.
+   O espaço até o selo é sempre 16px (da linha de serviços de cima; da placa do nome, embaixo); as
+   medidas saem das variáveis abaixo. */
 @media (max-width: 640px) {
   .banner__grade {
     --altura-foto: min(100cqw, 460px);
     --tamanho-selo: clamp(100px, 29cqw, 148px);
-    --tamanho-titulo-celular: clamp(2.6rem, 14.5cqw, 4.6rem);
+    --tamanho-titulo-celular: min(clamp(2.6rem, 14.5cqw, 4.6rem), calc((100cqw - 2 * var(--margem-lateral)) / var(--largura-placa-longa)));
     --folga-selo: 16px;
     --linha-servicos: 20px;
     --folga-servicos: 10px; /* da placa até a linha de serviços dela */
@@ -111,7 +95,7 @@
   }
   .banner__midia--direita {
     grid-row: 2;
-    border-top: 2px solid var(--vermelho);
+    border-top: 2px solid var(--destaque);
   }
   /* as duas escurecem junto da emenda (onde fica a placa) no mesmo tom, então a passagem é contínua;
      a de cima também no alto, onde fica o endereço; a de baixo fica atrás do recado e dos botões.
@@ -134,31 +118,32 @@
     grid-column: 1;
     padding: 0 var(--margem-lateral) 44px;
   }
-  /* 1. o endereço, no alto da foto de cima */
+  /* 1. os bairros, no alto da foto de cima */
   .banner__chapeu {
     position: absolute;
     top: 20px;
     left: var(--margem-lateral);
     right: var(--margem-lateral);
+    width: auto; /* a regra geral tem 100%, que com position: absolute ganha do right e empurra a linha para fora */
     display: block;
     margin: 0;
     text-align: center;
     text-wrap: balance;
   }
-  /* o traço vermelho do meio vira uma barra no texto, para o endereço poder quebrar */
+  /* o traço do meio vira uma barra no texto, para a linha poder quebrar */
   .banner__chapeu::before {
     display: none;
   }
   .banner__chapeu > span + span::before {
     content: '/';
     margin: 0 0.5em 0 0.36em;
-    color: var(--vermelho);
+    color: var(--destaque);
   }
   .banner__chapeu::after {
     display: none;
   }
-  /* 2. a placa, centrada na emenda: os serviços da barbearia terminam 16px acima do selo (com a placa
-     da BARBEARIA logo em cima deles) e a placa do SALÃO começa 16px abaixo */
+  /* 2. a placa, centrada na emenda: os serviços de cima terminam 16px acima do selo (com a placa
+     da BARBEARIA logo em cima deles) e a placa do nome começa 16px abaixo */
   .banner__titulo {
     display: flex;
     flex-direction: column;
@@ -167,14 +152,6 @@
     margin-top: calc(var(--altura-foto) + 1px - var(--tamanho-selo) / 2 - var(--folga-selo) - var(--linha-servicos) - var(--folga-servicos) - var(--escala-placa) * (var(--tamanho-titulo-celular) + var(--placa-topo) + var(--placa-base)));
     font-size: var(--tamanho-titulo-celular);
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
-  }
-  /* quem faz o papel do "+" é o selo; o sinal fica só para leitores de tela */
-  .banner__mais {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
   .banner__selo {
     position: absolute;
@@ -190,9 +167,9 @@
     letter-spacing: var(--espaco-letras-servicos);
     line-height: var(--linha-servicos);
   }
-  /* a linha da barbearia sobe para baixo da placa da BARBEARIA (no código continua depois do título,
-     então o leitor de tela ouve "Barbearia + Salão" e depois os serviços) */
-  .banner__servicos-grupo--barbearia {
+  /* o primeiro grupo de serviços sobe para baixo da placa da BARBEARIA (no código continua depois do
+     título, então o leitor de tela ouve o nome da casa e depois os serviços) */
+  .banner__servicos-grupo--primeiro {
     position: absolute;
     top: calc(var(--altura-foto) + 1px - var(--tamanho-selo) / 2 - var(--folga-selo) - var(--linha-servicos));
     left: var(--margem-lateral);
@@ -202,7 +179,7 @@
     margin-inline: 0.58em 0.8em;
   }
   /* sem as faixas dos cantos: no alto o endereço ocupa a largura toda e embaixo ficam os botões de
-     largura inteira; o fio vermelho da emenda, atrás do selo, já faz o papel dos fios do desktop */
+     largura inteira; o fio da cor da casa na emenda, atrás do selo, já faz o papel dos fios do desktop */
   .banner::before,
   .banner::after {
     display: none;
@@ -247,8 +224,7 @@
   .navegacao,
   .cabecalho__acoes > .botao,
   .cabecalho__instagram,
-  .cabecalho__whatsapp,
-  .cabecalho__situacao {
+  .cabecalho__whatsapp {
     display: none;
   }
   .botao-menu {
@@ -259,7 +235,7 @@
     height: 46px;
   }
   .marca__palavra {
-    height: 24px;
+    height: calc(var(--altura-nome) * 0.86px);
   }
   /* rodapé: as colunas viram duas */
   .rodape__colunas {
@@ -384,7 +360,7 @@
     font-size: 11.5px;
     letter-spacing: 0.14em;
   }
-  /* a linha de serviços não cabe inteira: a barbearia numa linha, o salão na outra */
+  /* a linha de serviços não cabe inteira: um grupo em cada linha */
   .banner__servicos-grupo {
     display: block;
   }
@@ -547,6 +523,7 @@
   }
   .informacoes dd {
     margin: 0;
+    grid-column: 2; /* mais de um valor (um número por unidade): um embaixo do outro, na coluna dos valores */
   }
   .destaques {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -581,13 +558,16 @@
     border-top: 1px solid var(--linha-escura);
     transition: transform 0.3s var(--suavizacao);
   }
-  .barra-celular.estado-oculto {
+  /* some com o agendamento aberto e com o menu aberto (o menu tem o seu próprio Agendar embaixo, e a
+     barra ficava por cima dele: o z-index do menu vale só dentro do cabeçalho) */
+  .barra-celular.estado-oculto,
+  body:has(.menu-celular) .barra-celular {
     transform: translateY(110%);
   }
   .barra-celular .botao {
     min-height: 52px;
   }
-  .barra-celular .botao--vermelho {
+  .barra-celular .botao--destaque {
     flex: 1;
   }
   .barra-celular .botao--contorno {
@@ -608,7 +588,7 @@
     font-size: 11px;
     letter-spacing: 0.12em;
   }
-  /* a linha do salão (quatro serviços) inteira numa linha só */
+  /* cada grupo de serviços inteiro numa linha só */
   .banner__servicos {
     --espaco-letras-servicos: 0.15em;
     font-size: 11px;
@@ -621,6 +601,10 @@
   }
 }
 @media (max-width: 340px) {
+  /* os dois bairros ainda cabem numa linha só com as letras um pouco mais juntas */
+  .banner__chapeu {
+    letter-spacing: 0.08em;
+  }
   .instagram__destaques {
     column-gap: 14px;
   }

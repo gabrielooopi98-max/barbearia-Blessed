@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { areas, agoraNoSalao, diasDoAgendamento, horariosDoDia, salao, servicoPorId, totalDosServicos } from '../../negocio/salao.js'
+import { areas, agoraNoSalao, diasDoAgendamento, horariosDoDia, servicoPorId, totalDosServicos, unidades } from '../../negocio/salao.js'
 import { useTravarRolagem, usePrenderFoco } from '../hooks/modal.js'
 import { diaRelativo } from '../formatacao/datas.js'
 import { apagarNome, carregarNome, salvarNome } from '../integracoes/armazenamentoLocal.js'
-import { LINK_MAPA } from '../integracoes/links.js'
+import { linkMapa } from '../integracoes/links.js'
 import { Icone } from '../componentes/Icone.jsx'
 import { SeloDaMarca } from '../componentes/Marca.jsx'
 import { EtapaServicos, EtapaHorario, EtapaEnvio } from './Etapas.jsx'
@@ -225,7 +225,7 @@ export function PainelAgendamento({ inicial, aoFechar }) {
                   </p>
                 </div>
                 <div className="agendamento-enviado__acoes">
-                  <a className="botao botao--vermelho botao--grande" href={linkDoPedido(pedidoEnviado)} target="_blank" rel="noopener noreferrer">
+                  <a className="botao botao--destaque botao--grande" href={linkDoPedido(pedidoEnviado)} target="_blank" rel="noopener noreferrer">
                     <Icone nome="whatsapp" /> Abrir o WhatsApp de novo
                   </a>
                   <button type="button" className="botao botao--contorno botao--grande" onClick={recomecar}>
@@ -243,15 +243,18 @@ export function PainelAgendamento({ inicial, aoFechar }) {
           {emFluxo && (
             <aside className="agendamento__lateral" aria-label="Mensagem do pedido">
               <PreviaDaMensagem pedido={pedido} />
-              <p className="agendamento__endereco">
-                <Icone nome="local" tamanho={18} />
-                <span>
-                  {salao.endereco.rua}, {salao.endereco.complemento} · {salao.endereco.cidade}.{' '}
-                  <a href={LINK_MAPA} target="_blank" rel="noopener noreferrer">
-                    Ver no mapa
-                  </a>
-                </span>
-              </p>
+              {unidades.map((unidade) => (
+                <p key={unidade.id} className="agendamento__endereco">
+                  <Icone nome="local" tamanho={18} />
+                  <span>
+                    {unidades.length > 1 && <strong>{unidade.nome}: </strong>}
+                    {unidade.endereco.rua}, {unidade.endereco.complemento} · {unidade.endereco.bairro}.{' '}
+                    <a href={linkMapa(unidade.endereco)} target="_blank" rel="noopener noreferrer">
+                      Ver no mapa
+                    </a>
+                  </span>
+                </p>
+              ))}
             </aside>
           )}
         </div>
@@ -272,7 +275,7 @@ export function PainelAgendamento({ inicial, aoFechar }) {
             {etapa === 'envio' ? (
               <a
                 id="agendamento-enviar"
-                className={`botao botao--vermelho agendamento__avancar${pedidoPronto ? '' : ' estado-desativado'}`}
+                className={`botao botao--destaque agendamento__avancar${pedidoPronto ? '' : ' estado-desativado'}`}
                 href={linkDoPedido(pedido)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -282,7 +285,7 @@ export function PainelAgendamento({ inicial, aoFechar }) {
                 <Icone nome="whatsapp" /> Enviar no WhatsApp
               </a>
             ) : (
-              <button type="button" className="botao botao--vermelho agendamento__avancar" onClick={proximo} disabled={!podeAvancar}>
+              <button type="button" className="botao botao--destaque agendamento__avancar" onClick={proximo} disabled={!podeAvancar}>
                 Continuar <Icone nome="seta" />
               </button>
             )}

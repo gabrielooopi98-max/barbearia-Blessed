@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Blessed Salão e Barbearia · Aparecida de Goiânia</title>
-    <meta name="description" content="Blessed Salão e Barbearia, na Av. das Nações, Aparecida de Goiânia. Cortes, barba, cabelo, unhas, make, noivas, tranças, limpeza de pele e cone hindu. Agende online." />
+    <title>Barbearia Vinicio Siqueira · Goiânia</title>
+    <meta name="description" content="Barbearia Vinicio Siqueira, com unidades na Vila Redenção e no Parque das Laranjeiras, em Goiânia. Corte masculino, corte infantil, platinado, barba e sobrancelha. Agende pelo WhatsApp." />
     <meta name="theme-color" content="#ffffff" />
     <!-- fora do Google até a casa aprovar o site: tirar esta linha quando ele for oficial -->
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" type="image/png" href="/logo-blessed.png" />
-    <link rel="apple-touch-icon" href="/logo-blessed.png" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" content="Blessed Salão e Barbearia" />
-    <meta property="og:description" content="Cortes, barba, cabelo e unhas na Av. das Nações, Aparecida de Goiânia. Agende online." />
-    <meta property="og:image" content="/logo-blessed.png" />
+    <meta property="og:title" content="Barbearia Vinicio Siqueira" />
+    <meta property="og:description" content="Corte, barba e platinado na Vila Redenção e no Parque das Laranjeiras, em Goiânia. Agende pelo WhatsApp." />
+    <meta property="og:image" content="/logo.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,24 +27,56 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "HairSalon",
-        "name": "Blessed Salão e Barbearia",
-        "image": "/logo-blessed.png",
-        "telephone": "+55 62 99170-9163",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Av. das Nações",
-          "addressLocality": "Aparecida de Goiânia",
-          "addressRegion": "GO",
-          "addressCountry": "BR"
-        },
-        "sameAs": ["https://www.instagram.com/blessedsalaoebarbearia/"]
+        "@graph": [
+          {
+            "@type": "BarberShop",
+            "name": "Barbearia Vinicio Siqueira",
+            "image": "/logo.png",
+            "telephone": "+55 62 99214-9453",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "R. R-7, Qd. 40, Lt. 08",
+              "addressLocality": "Goiânia",
+              "addressRegion": "GO",
+              "postalCode": "74845-730",
+              "addressCountry": "BR"
+            },
+            "openingHours": [
+              "Mo-Fr 09:00-20:00",
+              "Sa 09:00-19:00"
+            ],
+            "sameAs": [
+              "https://www.instagram.com/barbeariaviniciosiqueira/"
+            ]
+          },
+          {
+            "@type": "BarberShop",
+            "name": "Barbearia Vinicio Siqueira - Filial",
+            "image": "/logo.png",
+            "telephone": "+55 62 99306-4825",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Av. dos Flamboyants, 512, Qd. 20, Lt. 04, Sala 03",
+              "addressLocality": "Goiânia",
+              "addressRegion": "GO",
+              "postalCode": "74855-340",
+              "addressCountry": "BR"
+            },
+            "openingHours": [
+              "Mo-Fr 09:00-20:00",
+              "Sa 09:00-19:00"
+            ],
+            "sameAs": [
+              "https://www.instagram.com/barbeariaviniciosiqueira/"
+            ]
+          }
+        ]
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Ative o JavaScript para agendar, ou chame no WhatsApp: (62) 99170-9163.</noscript>
+    <noscript>Ative o JavaScript para agendar, ou chame no WhatsApp: (62) 99214-9453.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

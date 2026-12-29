@@ -18,7 +18,7 @@ export function PreviaDaMensagem({ pedido, titulo = 'Sua mensagem', className = 
       <figcaption className="previa-mensagem__cabecalho">
         <span className="previa-mensagem__titulo">{titulo}</span>
         <span className="previa-mensagem__destino">
-          <Icone nome="whatsapp" tamanho={15} /> Vai para o WhatsApp da {salao.nome} · {salao.telefoneExibicao}
+          <Icone nome="whatsapp" tamanho={15} /> Vai para o WhatsApp da casa · {salao.telefoneExibicao}
         </span>
       </figcaption>
       <div className="previa-mensagem__balao">

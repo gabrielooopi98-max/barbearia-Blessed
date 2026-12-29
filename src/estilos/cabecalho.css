@@ -1,20 +1,5 @@
 /* ---------- cabeçalho ---------- */
 
-.situacao {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.situacao__ponto {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #8a8a8a;
-}
-.situacao--aberta .situacao__ponto {
-  background: #6bd38a;
-}
-
 .cabecalho {
   position: sticky;
   top: 0;
@@ -41,7 +26,7 @@
   height: var(--altura-cabecalho);
 }
 
-/* logo redondo + o "Blessed" do próprio logo */
+/* logo redondo + o nome do próprio logo */
 .marca {
   display: inline-flex;
   align-items: center;
@@ -66,9 +51,9 @@
 }
 .marca__palavra {
   display: block;
-  height: 28px;
+  height: calc(var(--altura-nome) * 1px);
   width: auto;
-  aspect-ratio: 102.9 / 31.8;
+  aspect-ratio: var(--proporcao-nome);
   color: var(--grafite);
 }
 .marca__subtitulo {
@@ -89,6 +74,7 @@
 }
 .navegacao a {
   position: relative;
+  white-space: nowrap;
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
@@ -96,7 +82,7 @@
   padding: 8px 0;
   transition: color 0.18s;
 }
-/* sublinhado vermelho que abre do centro */
+/* sublinhado na cor da casa que abre do centro */
 .navegacao a::after {
   content: '';
   position: absolute;
@@ -104,7 +90,7 @@
   right: 0;
   bottom: 1px;
   height: 2px;
-  background: var(--vermelho);
+  background: var(--destaque);
   transform: scaleX(0);
   transition: transform 0.22s var(--suavizacao);
 }
@@ -152,12 +138,6 @@
 .cabecalho__whatsapp:hover .cabecalho__icone {
   border-color: var(--tinta);
   background: rgba(0, 0, 0, 0.05);
-}
-.cabecalho__situacao {
-  font-size: 13.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--apagado);
 }
 .cabecalho .botao {
   min-height: 44px;
@@ -230,7 +210,7 @@
   align-items: center;
 }
 .menu-celular nav a svg {
-  color: var(--vermelho);
+  color: var(--destaque);
 }
 .menu-celular__contato {
   display: grid;

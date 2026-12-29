@@ -55,7 +55,7 @@
 .servicos__nota a {
   color: var(--tinta);
   font-weight: 600;
-  text-decoration-color: var(--vermelho);
+  text-decoration-color: var(--destaque);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
@@ -90,8 +90,8 @@
   padding-bottom: 16px;
   border-bottom: 2px solid var(--tinta);
 }
-/* o nome de cada área numa placa inclinada, como BARBEARIA e SALÃO no banner (mesma letra, mesma
-   inclinação), alternando preta e vermelha: barbearia preta, salão vermelha, como lá, e assim por
+/* o nome de cada área numa placa inclinada, como as placas do banner (mesma letra, mesma
+   inclinação), alternando preta e na cor da casa, como lá, e assim por
    diante. A placa é desenhada atrás do nome (::before) para inclinar só o fundo; o recuo da esquerda
    é o que a inclinação passa da caixa embaixo, para o canto da placa alinhar com o texto do resumo. */
 .catalogo__titulo {
@@ -99,7 +99,7 @@
   z-index: 0;
   width: fit-content;
   margin: 0 0 0 0.1em;
-  padding: 0.2em 0.42em 0.1em; /* em cima cabe o til do SALÃO e o acento da ESTÉTICA */
+  padding: 0.2em 0.42em 0.1em; /* em cima cabe um acento */
   font-family: var(--placa);
   font-style: italic;
   font-weight: 900;
@@ -120,7 +120,7 @@
   transform-origin: 0 50%;
 }
 .catalogo__grupo:nth-child(even) .catalogo__titulo::before {
-  background: var(--vermelho);
+  background: var(--destaque);
 }
 .catalogo__resumo {
   margin: 14px 0 0;
@@ -180,7 +180,7 @@
   inset: 0;
 }
 .catalogo__item:has(.catalogo__acao:focus-visible) {
-  outline: 2px solid var(--vermelho);
+  outline: 2px solid var(--destaque);
   outline-offset: -2px;
 }
 .catalogo__acao:focus-visible {

@@ -1,14 +1,14 @@
 /* ==========================================================
    Agendamento pelo WhatsApp
-   Tela cheia escura, na linguagem do banner: o preto, o branco e o vermelho da casa, títulos em
-   itálico pesado com a palavra principal numa placa vermelha inclinada, cor lisa, sem brilho.
+   Tela cheia escura, na linguagem do banner: o preto, o branco e a cor da casa, títulos em
+   itálico pesado com a palavra principal numa placa inclinada da cor da casa, cor lisa, sem brilho.
    À esquerda a etapa; à direita (no computador) a mensagem que vai para o WhatsApp, montada ao vivo.
    ========================================================== */
 
 .agendamento {
   --agendamento-largura: 1180px;
   --texto-apagado: #8c8c8c; /* rótulos pequenos: 5,9:1 sobre o preto */
-  --vermelho-claro: #ff5a5f; /* texto vermelho pequeno sobre o preto (o vermelho da casa fica abaixo de 4,5:1) */
+  --destaque-claro: #e07a4f; /* texto pequeno na cor da casa sobre o preto (6,6:1; a cor cheia fica abaixo de 4,5:1) */
   --inclinacao: -9deg; /* a mesma das placas do banner */
   position: fixed;
   inset: 0;
@@ -31,7 +31,7 @@
 /* ---------- topo ---------- */
 .agendamento__topo {
   flex: none;
-  border-bottom: 2px solid var(--vermelho);
+  border-bottom: 2px solid var(--destaque);
 }
 .agendamento__topo-interno {
   height: 64px;
@@ -120,7 +120,7 @@
   cursor: default;
 }
 .agendamento-etapa--atual button {
-  border-bottom-color: var(--vermelho);
+  border-bottom-color: var(--destaque);
 }
 .agendamento-etapa__numero {
   position: relative;
@@ -149,8 +149,8 @@
   color: #fff;
 }
 .agendamento-etapa--atual .agendamento-etapa__numero::before {
-  background: var(--vermelho);
-  border-color: var(--vermelho);
+  background: var(--destaque);
+  border-color: var(--destaque);
 }
 .agendamento-etapa--concluida .agendamento-etapa__numero {
   color: var(--preto);
@@ -173,7 +173,7 @@
   color: var(--texto-apagado);
 }
 .agendamento-etapa--atual .agendamento-etapa__rotulo {
-  color: var(--vermelho-claro);
+  color: var(--destaque-claro);
 }
 .agendamento-etapa__rotulo-curto {
   display: none;
@@ -221,7 +221,7 @@
 .agendamento__endereco a {
   color: #fff;
   text-decoration: underline;
-  text-decoration-color: var(--vermelho);
+  text-decoration-color: var(--destaque);
   text-underline-offset: 4px;
 }
 
@@ -234,7 +234,7 @@
   font-size: 13px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--vermelho-claro);
+  color: var(--destaque-claro);
 }
 .agendamento-cabecalho__titulo {
   margin: 12px 0 0;
@@ -249,7 +249,7 @@
 .agendamento-cabecalho__titulo:focus {
   outline: none;
 }
-/* a palavra principal na placa vermelha inclinada, como o SALÃO do banner */
+/* a palavra principal na placa inclinada da cor da casa, como o nome no banner */
 .agendamento-cabecalho__placa {
   position: relative;
   z-index: 0;
@@ -264,7 +264,7 @@
   z-index: -1;
   inset: 0;
   border-radius: 3px;
-  background: var(--vermelho);
+  background: var(--destaque);
   transform: skewX(var(--inclinacao));
 }
 .agendamento-cabecalho__ajuda {
@@ -315,7 +315,7 @@
   right: 0;
   bottom: 0;
   height: 3px;
-  background: var(--vermelho);
+  background: var(--destaque);
 }
 .agendamento-area__contagem {
   display: grid;
@@ -324,7 +324,7 @@
   height: 20px;
   padding: 0 6px;
   border-radius: 10px;
-  background: var(--vermelho);
+  background: var(--destaque);
   font-size: 11.5px;
   letter-spacing: 0;
   color: #fff;
@@ -358,7 +358,7 @@
 .agendamento-servico:disabled {
   opacity: 0.45;
 }
-/* a marca: uma plaquinha inclinada que acende em vermelho */
+/* a marca: uma plaquinha inclinada que acende na cor da casa */
 .agendamento-servico__marca {
   position: relative;
   z-index: 0;
@@ -384,8 +384,8 @@
   color: #fff;
 }
 .agendamento-servico[aria-checked='true'] .agendamento-servico__marca::before {
-  background: var(--vermelho);
-  border-color: var(--vermelho);
+  background: var(--destaque);
+  border-color: var(--destaque);
 }
 .agendamento-servico__marca--whatsapp {
   color: #fff;
@@ -418,7 +418,7 @@
 }
 .agendamento-servico__acao {
   padding-bottom: 2px;
-  border-bottom: 1.5px solid var(--vermelho);
+  border-bottom: 1.5px solid var(--destaque);
   font-family: var(--condensada);
   font-stretch: 88%;
   font-weight: 800;
@@ -496,8 +496,8 @@
   border-color: rgba(255, 255, 255, 0.4);
 }
 .agendamento-dia[aria-pressed='true'] {
-  background: var(--vermelho);
-  border-color: var(--vermelho);
+  background: var(--destaque);
+  border-color: var(--destaque);
 }
 .agendamento-dia:disabled {
   background: transparent;
@@ -515,7 +515,7 @@
   color: var(--texto-apagado);
 }
 .agendamento-dia__topo {
-  color: var(--vermelho-claro);
+  color: var(--destaque-claro);
 }
 .agendamento-dia[aria-pressed='true'] .agendamento-dia__topo {
   color: #fff;
@@ -577,15 +577,15 @@
   border-color: rgba(255, 255, 255, 0.4);
 }
 .agendamento-horario[aria-pressed='true'] {
-  background: var(--vermelho);
-  border-color: var(--vermelho);
+  background: var(--destaque);
+  border-color: var(--destaque);
 }
 .agendamento-nota {
   display: flex;
   gap: 12px;
   margin: 26px 0 0;
   padding: 14px 16px;
-  border-left: 2px solid var(--vermelho);
+  border-left: 2px solid var(--destaque);
   background: var(--carvao);
   font-size: 14.5px;
   line-height: 1.5;
@@ -654,7 +654,7 @@
   border-color: #fff;
 }
 .agendamento-entrada[aria-invalid='true'] {
-  border-color: var(--vermelho);
+  border-color: var(--destaque);
 }
 textarea.agendamento-entrada {
   min-height: 100px;
@@ -663,7 +663,7 @@ textarea.agendamento-entrada {
 .agendamento-campo__erro {
   margin: 8px 0 0;
   font-size: 14px;
-  color: var(--vermelho-claro);
+  color: var(--destaque-claro);
 }
 .agendamento-dicas {
   list-style: none;
@@ -689,7 +689,7 @@ textarea.agendamento-entrada {
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: var(--vermelho);
+  accent-color: var(--destaque);
 }
 .agendamento-passos {
   list-style: none;
@@ -713,7 +713,7 @@ textarea.agendamento-entrada {
   font-family: var(--placa);
   font-style: italic;
   font-weight: 900;
-  color: var(--vermelho-claro);
+  color: var(--destaque-claro);
 }
 
 /* ---------- a mensagem: um balão claro, a única superfície clara da tela ---------- */
@@ -811,7 +811,7 @@ textarea.agendamento-entrada {
   gap: 8px;
   margin-top: 34px;
   padding-bottom: 3px;
-  border-bottom: 1.5px solid var(--vermelho);
+  border-bottom: 1.5px solid var(--destaque);
   font-family: var(--condensada);
   font-stretch: 88%;
   font-weight: 800;
@@ -855,7 +855,7 @@ textarea.agendamento-entrada {
 }
 .agendamento__dica svg {
   flex: none;
-  color: var(--vermelho-claro);
+  color: var(--destaque-claro);
 }
 .agendamento__avancar {
   min-width: 230px;

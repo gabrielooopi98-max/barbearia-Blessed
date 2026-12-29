@@ -62,18 +62,18 @@
   }
 }
 .botao:hover:not(:disabled) {
-  --fundo: var(--vermelho);
-  --borda: var(--vermelho);
+  --fundo: var(--destaque);
+  --borda: var(--destaque);
 }
-.botao--vermelho,
+.botao--destaque,
 .botao--destaque {
-  --fundo: var(--vermelho);
-  --borda: var(--vermelho);
+  --fundo: var(--destaque);
+  --borda: var(--destaque);
 }
-.botao--vermelho:hover:not(:disabled),
+.botao--destaque:hover:not(:disabled),
 .botao--destaque:hover:not(:disabled) {
-  --fundo: var(--vermelho-2);
-  --borda: var(--vermelho-2);
+  --fundo: var(--destaque-2);
+  --borda: var(--destaque-2);
 }
 .botao--escuro {
   --fundo: var(--carvao);
@@ -119,9 +119,9 @@
 
 /* ---------- plaquinha de ação (componentes/PlacaDaAcao.jsx) ----------
    Inclinada como as placas do banner, só no contorno. Quando a pessoa passa no link ou no botão que
-   a contém (ou chega nele pelo teclado, ou toca), a mesma placa em vermelho, com a letra branca, é
-   revelada da esquerda, como as placas do banner se estendem na entrada. A cópia vermelha
-   (.placa-acao__cheia) fica por cima e é recortada com a mesma inclinação: o vermelho e a letra
+   a contém (ou chega nele pelo teclado, ou toca), a mesma placa na cor da casa, com a letra branca, é
+   revelada da esquerda, como as placas do banner se estendem na entrada. A cópia colorida
+   (.placa-acao__cheia) fica por cima e é recortada com a mesma inclinação: a cor e a letra
    branca andam juntos, sem a letra sumir no meio. Usada no "Agendar" de cada serviço; serve para
    qualquer link ou botão sobre fundo claro. */
 .placa-acao {
@@ -158,7 +158,7 @@
   box-shadow: inset 0 0 0 1.5px var(--cor-contorno);
   transform: skewX(var(--inclinacao-placa, -9deg));
 }
-/* a cópia vermelha: do tamanho da placa inclinada (passa a sobra de cada lado), com o conteúdo no
+/* a cópia colorida: do tamanho da placa inclinada (passa a sobra de cada lado), com o conteúdo no
    mesmo lugar do de baixo. Fechada, é só a linha inclinada da esquerda; aberta, a placa inteira. */
 .placa-acao__cheia {
   position: absolute;
@@ -167,14 +167,14 @@
   align-items: center;
   gap: var(--vao-placa);
   padding: 0 calc(var(--recuo-direita) + var(--sobra-placa)) 0 calc(var(--recuo-esquerda) + var(--sobra-placa));
-  background: var(--vermelho);
+  background: var(--destaque);
   color: #fff;
   user-select: none;
   clip-path: polygon(calc(2 * var(--sobra-placa)) 0, calc(2 * var(--sobra-placa)) 0, 0 100%, 0 100%);
   transition: clip-path 0.32s var(--suavizacao);
 }
 .placa-acao svg {
-  color: var(--vermelho);
+  color: var(--destaque);
   transition: transform 0.18s var(--suavizacao);
 }
 .placa-acao__cheia svg {

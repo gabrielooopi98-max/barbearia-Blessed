@@ -34,7 +34,7 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
-      # base_path é "/barbearia-Blessed" (ou vazio, se um dia usar domínio próprio)
+      # base_path é "/nome-do-repositório" (ou vazio, se um dia usar domínio próprio)
       - run: npm run build
         env:
           CAMINHO_BASE: ${{ steps.pages.outputs.base_path }}/
